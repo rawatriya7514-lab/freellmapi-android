@@ -68,7 +68,9 @@
     { "@type": "Question", "name": "Why does the server take 10–30 seconds on first launch?",
       "acceptedAnswer": { "@type": "Answer", "text": "The APK extracts about 2,700 files (Node runtime payload, server and dashboard) into the app's private storage the first time. Later launches boot in one to three seconds." } },
     { "@type": "Question", "name": "Can I keep my data when updating the APK?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Install the new APK over the old one. Releases share the same signing key and the SQLite database in the app's private files directory is preserved." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Install the new APK over the old one. Releases share the same signing key and the SQLite database in the app's private files directory is preserved." } },
+    { "@type": "Question", "name": "Does the app show ads?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, since 2.1.0: a Google Mobile Ads banner at the bottom and one interstitial per session. The local API at 127.0.0.1:3001 is independent of the ads SDK." } }
   ]
 }
 </script>
@@ -97,7 +99,7 @@
 
     <h2>Install in four steps</h2>
     <ol>
-      <li>Download <strong>FreeLLMAPI-2.0.1.apk</strong> from the <a href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">latest release</a>.</li>
+      <li>Download <strong>FreeLLMAPI-2.1.0.apk</strong> from the <a href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">latest release</a>.</li>
       <li>Allow "install unknown apps" for your browser or file manager, then open the APK.</li>
       <li>Launch the app. The first start extracts roughly 2,700 files and takes 10–30 seconds.</li>
       <li>The dashboard opens on <code>http://127.0.0.1:3001</code>. Create the first account, then add provider keys on the Keys page.</li>
@@ -108,9 +110,12 @@
     <h2>Requirements</h2>
     <ul>
       <li>Android 7.0 or newer (minSdk 24), <strong>arm64-v8a</strong>.</li>
-      <li>About 120 MB of free storage for the extracted runtime (the APK is ~40 MB).</li>
+      <li>About 120 MB of free storage for the extracted runtime (the APK is ~43 MB).</li>
       <li>No root, no PC, no Docker, no Termux.</li>
     </ul>
+
+    <h2>Ads in 2.1.0</h2>
+    <p>The app shows a small Google Mobile Ads banner under the dashboard and one interstitial per session. Ads load through Google Play services; the local server on <code>127.0.0.1:3001</code> never talks to the ads SDK and provider keys stay in the encrypted vault. The SDK is downloaded at build time by <code>scripts/fetch-admob.sh</code> and is not part of the MIT-licensed source.</p>
 
     <h2>Use the local API</h2>
     <p>The server binds <code>127.0.0.1:3001</code>, so any app on the same phone can call it. The unified key is on the dashboard's <strong>Keys</strong> page.</p>
@@ -142,6 +147,8 @@
     <p>About 2,700 files are extracted once. Later launches boot in one to three seconds.</p>
     <h3>Will I lose data when I update?</h3>
     <p>No, as long as you install over the old app with the same signing key.</p>
+    <h3>Does it show ads?</h3>
+    <p>Yes, since 2.1.0: a banner at the bottom of the dashboard and one interstitial per session. The local API path does not use the ads SDK.</p>
 
     <p style="margin-top:26px;"><a class="cta" href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">⬇ Download FreeLLMAPI APK</a></p>
 

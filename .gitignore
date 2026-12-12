@@ -7,3 +7,4 @@ native/
 *.jks
 *.keystore
 .DS_Store
+/third_party/

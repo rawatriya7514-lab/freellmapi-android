@@ -1,46 +1,42 @@
-# FreeLLMAPI for Android — 2.0.1 (standalone APK)
+# FreeLLMAPI for Android — 2.1.0 (standalone APK, ad-supported)
 
 ![FreeLLMAPI for Android — the whole LLM API stack inside one APK](https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png)
 
-**FreeLLMAPI APK for Android** — Node.js 24, 87 free LLM providers and the full dashboard inside one 40 MB APK. No Termux, no PC, no root.
+**10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint — running on your phone.**
 
-Fixes the crash from 2.0.0 and keeps the whole stack inside the APK: **Node.js runtime + FreeLLMAPI server + SQLite + dashboard**. No Termux, no PC, no setup commands.
+The complete FreeLLMAPI server in one APK: Node.js 24, 87 free providers, SQLite and the full React dashboard. **No Termux, no PC, no Docker, no root.**
 
-## Fixed
+## New in 2.1.0
 
-- **`ERR_MODULE_NOT_FOUND: …/server/dist/docs/openapi.js`** — the payload pruner was deleting the server's compiled `docs/` folder (it is real runtime code used by the `/v1/docs` route, not documentation). Pruning is now limited to `node_modules` (docs/tests/maps/types) plus `.d.ts`/`.map` in `server/dist`, never `.js`.
-- Verified by extracting **the payload from this exact APK**, running it with the shipped `libnode.so` and checking `/`, `/docs`, `/v1/docs`, `/v1/openapi.json`, `/keys`, `/v1/models` (401 as expected) and the hashed dashboard bundle (200).
-
-## What's inside
-
-| Piece | How it ships |
-| --- | --- |
-| Node.js 24 (aarch64) | `lib/arm64-v8a/libnode.so` + OpenSSL, ICU, SQLite, c-ares, libc++ |
-| FreeLLMAPI server | `assets/payload.zip` → extracted once to `filesDir/app/server` |
-| Dashboard (React SPA) | prebuilt `client/dist`, served by the same server |
-| Database | `node:sqlite` → `filesDir/app/data/freeapi.db` |
-| Encryption key | generated on first launch, kept in SharedPreferences |
+- **Google Mobile Ads** — a 320×50 banner at the bottom of the dashboard plus one interstitial per app session.
+  - App ID: `ca-app-pub-7925407604309207~4833017983`
+  - Banner: `ca-app-pub-7925407604309207/1709382389`
+  - Interstitial: `ca-app-pub-7925407604309207/7834585849`
+- **Ads never touch your LLM traffic** — the server still listens on `127.0.0.1:3001`, provider keys stay in the encrypted vault and are only sent to the providers you configure. The ads SDK is not in the request path.
+- **Same standalone stack** — Node.js 24.22.3, FreeLLMAPI server, dashboard, on-device SQLite. The database survives updates.
+- **Reproducible build** — `scripts/fetch-admob.sh` downloads the pinned Google Mobile Ads Lite 23.6.0 dependency graph with SHA-256 verification; `build.sh` merges the AAR resources, generates the library `R` classes and dexes everything without Gradle.
 
 ## Install
 
-1. Download `FreeLLMAPI-2.0.1.apk`.
-2. Allow install from unknown sources.
-3. Open — first launch extracts ~2,700 files (10–30 s), then the dashboard loads on `http://127.0.0.1:3001`.
+1. Download **`FreeLLMAPI-2.1.0.apk`**.
+2. Allow "install unknown apps" for your browser or file manager.
+3. Open the app. First launch extracts ~2,700 files (10–30 s); later launches take 1–3 s.
+4. The dashboard opens on `http://127.0.0.1:3001`. The first-run setup code, if asked, is in **⋮ → Server logs**.
 
-First-run setup code, if asked, is in **⋮ → Server logs** (`First-run setup code:`).
+Updates from 2.0.x install over the top: same signing key, `versionCode 4`.
 
-If you installed 2.0.0, this updates over it (same signing key, versionCode 3).
+## Verify
 
-## API
+- Size: **44,856,930 bytes** (~43 MB)
+- SHA-256: `8356573e1ee6ecc6d9bd904ba6f1f00a86f8c87ef1f640a602b86fa428ddfd79`
+- Signature: same release key as 2.0.0 / 2.0.1, `CN=FreeLLMAPI Android`
 
-```bash
-curl http://127.0.0.1:3001/v1/models -H "Authorization: Bearer <unified key>"
-```
+## Ads and privacy
 
-Key lives on the dashboard's **Keys** page.
+The banner and interstitial are served by Google Mobile Ads through Google Play services. The local API does not use the ads SDK, and provider keys are never sent to Google. The MIT-licensed source in this repository does not include Google's proprietary SDK — it is downloaded at build time by `scripts/fetch-admob.sh`.
 
-## Notes
+## Requirements
 
-- 40 MB APK, arm64 only, Android 7.0+ (minSdk 24, targetSdk 34)
-- APK SHA-256: `676e445ea229125659db37de8dcef467443f8ed8a0156aca5e15f0cf055c9e9b`
-- Unofficial personal build. FreeLLMAPI is MIT © Tashfeen Ahmed. Node.js is MIT.
+- Android 7.0+ (minSdk 24), **arm64-v8a**
+- ~120 MB free storage for the extracted runtime
+- A device with Google Play services for ads; without them the app still runs, ads simply do not load

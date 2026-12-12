@@ -11,22 +11,26 @@ Last updated: 2026-12-12.
 ## Facts
 
 - Product: FreeLLMAPI for Android — standalone APK (package `com.rawatriya.freellmapi`).
-- Latest version: 2.0.1 (versionCode 3), released 2026-12-12.
+- Latest version: 2.1.0 (versionCode 4), released 2026-12-12.
 - Download: https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest
-- Size: ~40 MB APK; ~130 MB extracted on the device.
+- Size: ~43 MB APK; ~130 MB extracted on the device.
 - Requirements: Android 7.0+ (minSdk 24), arm64-v8a, ~120 MB free storage.
 - Runtime: Node.js 24.22.3 (aarch64) shipped as `lib/arm64-v8a/libnode.so`
   with OpenSSL 3, ICU, SQLite, c-ares and libc++.
 - Server: upstream FreeLLMAPI server, listening on `http://127.0.0.1:3001`.
 - API: OpenAI-compatible `POST /v1/chat/completions`, `/v1/models`,
   embeddings/images/audio where upstream supports them.
-- Providers: upstream catalog, reported by the project as 87 free providers and
-  1,313 free model endpoints (December 2026), plus custom OpenAI-compatible
-  endpoints.
+- Providers: upstream catalog — 10.1 billion tokens per month, 87 free
+  providers, 1,313 free model endpoints, all behind one OpenAI-compatible
+  endpoint (December 2026), plus custom OpenAI-compatible endpoints.
 - Routing: automatic model selection, quota-aware, with provider failover.
 - Keys: encrypted at rest; encryption key generated on first launch and stored in
   SharedPreferences. No analytics, no third-party relay.
-- Cost: free, MIT license. No premium gate in this build.
+- Cost: free, MIT license. No premium gate in this build. Ad-supported since
+  2.1.0 (Google Mobile Ads banner + one interstitial per session).
+- Ads: the banner and interstitial are loaded by Google Play services; the local
+  API on 127.0.0.1:3001 does not use the ads SDK and provider keys are never
+  sent to Google.
 - Not included: LAN binding (server is 127.0.0.1 only), iOS, x86 emulators,
   Google Play distribution.
 
@@ -58,6 +62,11 @@ a premium feature.
 
 ### Does it need root or a PC?
 No root, no PC, no Docker, no VPS. It is a normal sideloaded APK.
+
+### Does it show ads?
+Yes, since 2.1.0: a banner at the bottom of the dashboard and one interstitial
+per session. The local API path is independent of the ads SDK and provider keys
+are never sent to Google.
 
 ### Is it free?
 Yes — free and MIT-licensed, with no paywall. Provider free tiers still have

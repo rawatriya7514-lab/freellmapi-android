@@ -22,4 +22,8 @@
     <string name="menu_logs">Server logs</string>
     <string name="invalid_url">URL http:// ya https:// se shuru hona chahiye</string>
     <string name="downloading">Download shuru…</string>
+
+    <!-- Google Mobile Ads -->
+    <string name="banner_ad_unit_id" translatable="false">ca-app-pub-7925407604309207/1709382389</string>
+    <string name="interstitial_ad_unit_id" translatable="false">ca-app-pub-7925407604309207/7834585849</string>
 </resources>

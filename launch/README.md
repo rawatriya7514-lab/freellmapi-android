@@ -8,7 +8,7 @@ packaging, and answer every comment for the first two hours.
 ## Positioning (one sentence)
 
 > The whole FreeLLMAPI stack — Node.js, 87 free LLM providers and the dashboard —
-> inside one 40 MB Android APK. No Termux, no PC, no Docker.
+> inside one 43 MB Android APK. No Termux, no PC, no Docker.
 
 ## The three hooks that work
 

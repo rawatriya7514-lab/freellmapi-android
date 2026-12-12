@@ -12,7 +12,7 @@ Not a client that talks to someone else's server — the server itself:
 • SQLite database
 • Encrypted API keys
 
-All on the phone. 40 MB. No Termux, no PC, no Docker, no root.
+All on the phone. 43 MB. No Termux, no PC, no Docker, no root.
 
 The hard part wasn't the app. It was Android's security model. Since Android 10,
 an app can't execute a binary from its own writable storage. The one allowed

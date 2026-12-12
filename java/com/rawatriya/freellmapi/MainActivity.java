@@ -44,6 +44,14 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+
 import java.util.Locale;
 
 /**
@@ -74,6 +82,13 @@ public class MainActivity extends Activity {
     private String serverUrl;
     private boolean mainFrameFailed;
 
+    private AdView adView;
+    private View adContainer;
+    private InterstitialAd interstitialAd;
+    private boolean interstitialShown;
+    private boolean interstitialScheduled;
+    private boolean resumed;
+
     private ValueCallback<Uri[]> fileCallback;
 
     @Override
@@ -102,6 +117,7 @@ public class MainActivity extends Activity {
         btnSettings.setOnClickListener(v -> showServerDialog());
         btnLogs.setOnClickListener(v -> showLogs());
 
+        initAds();
         configureWebView();
 
         serverUrl = normalize(prefs().getString(KEY_SERVER, DEFAULT_SERVER));
@@ -152,6 +168,65 @@ public class MainActivity extends Activity {
         return getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** Banner at the bottom of the dashboard, plus one interstitial per session. */
+    private void initAds() {
+        adContainer = findViewById(R.id.adContainer);
+        adView = findViewById(R.id.adView);
+        adContainer.setVisibility(View.GONE);
+
+        MobileAds.initialize(this, status -> { });
+
+        adView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                adContainer.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onAdFailedToLoad(LoadAdError error) {
+                adContainer.setVisibility(View.GONE);
+            }
+        });
+        adView.loadAd(new AdRequest.Builder().build());
+        loadInterstitial();
+    }
+
+    private void loadInterstitial() {
+        InterstitialAd.load(this, getString(R.string.interstitial_ad_unit_id),
+                new AdRequest.Builder().build(),
+                new InterstitialAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(InterstitialAd ad) {
+                        interstitialAd = ad;
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(LoadAdError error) {
+                        interstitialAd = null;
+                    }
+                });
+    }
+
+    /**
+     * One interstitial per app session, a few seconds after the dashboard has
+     * painted, so it never covers the boot screen or the very first tap.
+     */
+    private void maybeShowInterstitial() {
+        if (interstitialShown || interstitialScheduled) return;
+        interstitialScheduled = true;
+        adContainer.postDelayed(() -> {
+            if (interstitialShown || interstitialAd == null || isFinishing()
+                    || isDestroyed() || !resumed
+                    || state.getVisibility() == View.VISIBLE) {
+                return;
+            }
+            interstitialShown = true;
+            InterstitialAd ad = interstitialAd;
+            interstitialAd = null;
+            ad.show(MainActivity.this);
+        }, 6000);
+    }
+
     private void configureWebView() {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -195,6 +270,7 @@ public class MainActivity extends Activity {
                 progress.setVisibility(View.GONE);
                 if (!mainFrameFailed) {
                     state.setVisibility(View.GONE);
+                    maybeShowInterstitial();
                 }
             }
 
@@ -590,9 +666,27 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        resumed = true;
+        if (adView != null) adView.resume();
+    }
+
+    @Override
+    protected void onPause() {
+        if (adView != null) adView.pause();
+        resumed = false;
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
         if (isFinishing()) {
             ServerManager.stop();
+        }
+        if (adView != null) {
+            adView.destroy();
+            adView = null;
         }
         if (web != null) {
             ViewGroup parent = (ViewGroup) web.getParent();

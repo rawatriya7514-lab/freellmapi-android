@@ -30,7 +30,7 @@ dashboard. Everything stays on the phone; no third-party host.
 What you get: full dashboard (models, keys, usage, playground), OpenAI-compatible
 API, encrypted keys, routing/failover, persistent DB across updates.
 
-Caveats: arm64 only, Android 7+, ~40 MB APK, first launch 10–30 s, local-only
+Caveats: arm64 only, Android 7+, ~43 MB APK, first launch 10–30 s, local-only
 (`127.0.0.1`), and it is an **unofficial MIT packaging** — not the official Play
 Store app.
 
@@ -73,7 +73,7 @@ Not affiliated with upstream — MIT packaging of their server.
 
 **Title**
 
-> FreeLLMAPI — run an OpenAI-compatible LLM API server on your phone (40 MB APK, no root)
+> FreeLLMAPI — run an OpenAI-compatible LLM API server on your phone (43 MB APK, no root)
 
 **Body**
 
@@ -85,7 +85,7 @@ the full dashboard loads.
 - Smart routing + failover, encrypted API keys
 - Dashboard with models, keys, usage and playground
 - Data stays on the phone; API is local only (`127.0.0.1:3001`)
-- Android 7+, arm64, ~40 MB
+- Android 7+, arm64, ~43 MB
 
 It is an unofficial MIT build of the open-source FreeLLMAPI project (the official
 Play Store app is a different, native chat client).

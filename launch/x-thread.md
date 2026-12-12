@@ -11,7 +11,7 @@ Not a client. The actual server:
 • Full dashboard
 • SQLite
 
-All inside one 40 MB APK. No Termux, no PC, no Docker.
+All inside one 43 MB APK. No Termux, no PC, no Docker.
 
 ---
 
@@ -75,7 +75,7 @@ What works:
 Limits, honestly:
 
 • arm64 only, Android 7+
-• 40 MB APK, 10–30 s first launch
+• 43 MB APK, 10–30 s first launch
 • Local-only (no LAN)
 • Unofficial MIT build of the upstream project
 

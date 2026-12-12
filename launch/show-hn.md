@@ -30,7 +30,7 @@ What works: the full dashboard (models, keys, usage, playground), the
 OpenAI-compatible API, encrypted key storage, routing/failover, persistent data
 across updates, and a copyable server log inside the app.
 
-Limitations, honestly: arm64 only, Android 7+, ~40 MB APK / ~130 MB installed,
+Limitations, honestly: arm64 only, Android 7+, ~43 MB APK / ~130 MB installed,
 first launch takes 10–30 s to extract, and the server binds `127.0.0.1` only —
 this is not a LAN server. It is an unofficial MIT build of the upstream project;
 the official Play Store app is a separate native client with a premium LAN mode.

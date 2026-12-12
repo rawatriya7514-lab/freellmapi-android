@@ -2,7 +2,7 @@
 
 **Title**
 
-> How I put a Node.js LLM API server inside a 40 MB Android APK
+> How I put a Node.js LLM API server inside a 43 MB Android APK
 
 **Tags:** android, node, opensource, ai
 
@@ -94,7 +94,7 @@ Two practical issues:
 
 ## The result
 
-A 40 MB APK that boots Node on `127.0.0.1:3001`, loads the real dashboard in a
+A 43 MB APK that boots Node on `127.0.0.1:3001`, loads the real dashboard in a
 WebView, and exposes the real OpenAI-compatible API to other apps on the phone.
 First launch extracts ~2,700 files (10–30 s); later launches take 1–3 s.
 

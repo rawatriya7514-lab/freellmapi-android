@@ -4,7 +4,7 @@
 
 # FreeLLMAPI for Android — standalone APK
 
-**Run the full FreeLLMAPI server on your phone. Node.js 24, 87 free LLM providers and the complete dashboard inside one APK — no Termux, no PC, no Docker, no root.**
+**10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint — running on your phone. Node.js 24 and the complete dashboard inside one APK. No Termux, no PC, no Docker, no root.**
 
 [![Release](https://img.shields.io/github/v/release/rawatriya7514-lab/freellmapi-android?style=flat&logo=github&color=7C5CFF)](../../releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/rawatriya7514-lab/freellmapi-android/total?style=flat&logo=github&color=22D3EE)](../../releases)
@@ -67,10 +67,13 @@ straight from your phone to the free LLM providers you configure.
 - **Works with any Android LLM client** — point apps on the same phone at `http://127.0.0.1:3001/v1`.
 - **Server URL override** — switch the WebView to a remote Termux/PC instance if you prefer.
 - **Copyable server logs** — `⋮ → Server logs`, for debugging without ADB.
+- **Ad-supported builds** — a small Google Mobile Ads banner and one interstitial
+  per session keep the APK free; LLM traffic and provider keys never touch the
+  ads SDK.
 
 ## Install
 
-1. Download **`FreeLLMAPI-2.0.1.apk`** from [Releases](../../releases/latest).
+1. Download **`FreeLLMAPI-2.1.0.apk`** from [Releases](../../releases/latest).
 2. Allow "install unknown apps" for your browser or file manager.
 3. Open the app. First launch extracts ~2,700 files (10–30 s); later launches boot in 1–3 s.
 4. The dashboard opens on `http://127.0.0.1:3001`. If it asks for a setup code,
@@ -78,7 +81,7 @@ straight from your phone to the free LLM providers you configure.
 5. Add your free provider keys on the **Keys** page, or keep the keyless providers.
 
 > **Requirements:** Android 7.0+ (minSdk 24), **arm64-v8a** (every current phone),
-> ~120 MB free storage for the extracted runtime. The APK itself is ~40 MB.
+> ~120 MB free storage for the extracted runtime. The APK itself is ~43 MB.
 
 ## Use the API
 
@@ -188,7 +191,7 @@ can export keys. For LAN access, use the upstream Termux guide with
 `HOST=0.0.0.0`, or point this app's WebView at that remote server via
 **⋮ → Server URL**.
 
-### Why is the APK 40 MB?
+### Why is the APK 43 MB?
 
 It contains a full Node.js 24 runtime (`libnode.so` + OpenSSL, ICU, SQLite,
 c-ares, libc++) and the built dashboard. After installation the extracted app is
@@ -206,12 +209,23 @@ Install the newer APK over the old one. All releases use the same signing key an
 the database is preserved. If you switch to a build signed with a different key,
 uninstall first.
 
+### Does the app show ads?
+
+Yes, since 2.1.0. A Google Mobile Ads banner sits at the bottom of the
+dashboard and one interstitial is shown per app session. Ads are loaded by
+Google Play services and are independent of the local API: requests to
+`127.0.0.1:3001` never go through the ads SDK, and provider keys are never sent
+to Google. If you build from source, `scripts/fetch-admob.sh` downloads the
+pinned SDK (SHA-256 verified); the MIT-licensed source itself does not include
+Google's proprietary SDK.
+
 ### Is it safe to install?
 
 The full source is in this repository, including the build scripts that assemble
 the payload and patch the runtime. You can rebuild the APK yourself and compare
-the SHA-256 published in each release. No telemetry, no ads, no background
-service beyond the local server.
+the SHA-256 published in each release. No analytics of our own, no background
+service beyond the local server. The only third-party SDK is Google Mobile Ads
+(a banner and one interstitial per session, see the FAQ).
 
 ## Limitations
 
