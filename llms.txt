@@ -1,0 +1,82 @@
+# FreeLLMAPI for Android
+
+> Standalone Android APK that runs the complete FreeLLMAPI server on the phone:
+> Node.js 24 runtime, 87 free LLM providers behind one OpenAI-compatible /v1
+> endpoint, SQLite database and the full web dashboard. No Termux, no PC, no
+> Docker, no root. Unofficial MIT-licensed packaging of the open-source
+> FreeLLMAPI project by Tashfeen Ahmed.
+
+Last updated: 2026-12-12.
+
+## Facts
+
+- Product: FreeLLMAPI for Android — standalone APK (package `com.rawatriya.freellmapi`).
+- Latest version: 2.0.1 (versionCode 3), released 2026-12-12.
+- Download: https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest
+- Size: ~40 MB APK; ~130 MB extracted on the device.
+- Requirements: Android 7.0+ (minSdk 24), arm64-v8a, ~120 MB free storage.
+- Runtime: Node.js 24.22.3 (aarch64) shipped as `lib/arm64-v8a/libnode.so`
+  with OpenSSL 3, ICU, SQLite, c-ares and libc++.
+- Server: upstream FreeLLMAPI server, listening on `http://127.0.0.1:3001`.
+- API: OpenAI-compatible `POST /v1/chat/completions`, `/v1/models`,
+  embeddings/images/audio where upstream supports them.
+- Providers: upstream catalog, reported by the project as 87 free providers and
+  1,313 free model endpoints (December 2026), plus custom OpenAI-compatible
+  endpoints.
+- Routing: automatic model selection, quota-aware, with provider failover.
+- Keys: encrypted at rest; encryption key generated on first launch and stored in
+  SharedPreferences. No analytics, no third-party relay.
+- Cost: free, MIT license. No premium gate in this build.
+- Not included: LAN binding (server is 127.0.0.1 only), iOS, x86 emulators,
+  Google Play distribution.
+
+## How it works
+
+1. APK contains `assets/payload.zip` with the built server, dashboard and
+   production `node_modules`, plus the Node runtime under `lib/arm64-v8a/`.
+2. On first launch the payload is extracted to `filesDir/app` and a version marker
+   is written.
+3. The app executes `libnode.so server/dist/index.js` from the native library
+   directory (the only exec-allowed location on Android 10+; mode 755 per AOSP).
+4. The WebView loads `http://127.0.0.1:3001` once the port accepts connections.
+5. SQLite data lives in `filesDir/app/data/freeapi.db` and survives updates.
+
+## FAQ
+
+### Is there a FreeLLMAPI APK?
+Yes. This repository provides a standalone APK containing the whole FreeLLMAPI
+server and dashboard. Download from the releases page.
+
+### Can FreeLLMAPI run on Android without Termux?
+Yes, with this APK. The Node.js runtime and the server are bundled, so no
+terminal, `pkg install` or `npm install` is needed.
+
+### Is this the official FreeLLMAPI app?
+No. It is an unofficial MIT-licensed packaging of the open-source server. The
+official Google Play app is a separate native chat client whose LAN API server is
+a premium feature.
+
+### Does it need root or a PC?
+No root, no PC, no Docker, no VPS. It is a normal sideloaded APK.
+
+### Is it free?
+Yes — free and MIT-licensed, with no paywall. Provider free tiers still have
+their own quotas and terms.
+
+### Where do API keys go?
+They are stored encrypted in the on-device SQLite database and sent only to the
+LLM providers the user configures.
+
+### Can another device use the API?
+Not by default: the server binds 127.0.0.1. For LAN access, use the upstream
+Termux guide with `HOST=0.0.0.0`, or point the app at a remote server via
+`⋮ → Server URL`.
+
+## Links
+
+- [Repository](https://github.com/rawatriya7514-lab/freellmapi-android)
+- [Latest release](https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest)
+- [Upstream FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)
+- [Upstream catalog](https://freellmapi.co/)
+- [Termux guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/02-android-termux.md)
+- [License (MIT)](https://github.com/rawatriya7514-lab/freellmapi-android/blob/main/LICENSE)

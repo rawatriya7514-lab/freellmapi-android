@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeLLMAPI for Android — hero</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    font-family: "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
+    background: #07070A;
+    color: #FAFAFA;
+    position: relative;
+  }
+  .glow-a, .glow-b {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+  }
+  .glow-a { width: 620px; height: 620px; left: -180px; top: -260px;
+    background: radial-gradient(circle, #7C5CFF 0%, transparent 70%); }
+  .glow-b { width: 560px; height: 560px; right: -140px; bottom: -240px;
+    background: radial-gradient(circle, #22D3EE 0%, transparent 70%); opacity: .35; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 30% 40%, #000 0%, transparent 75%);
+  }
+  .wrap { position: relative; display: flex; height: 100%; padding: 56px 64px; }
+  .left { width: 720px; display: flex; flex-direction: column; justify-content: center; }
+  .badges { display: flex; gap: 10px; margin-bottom: 26px; }
+  .badge {
+    font-size: 14px; font-weight: 600; letter-spacing: .2px;
+    color: #D4D4D8; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.04); padding: 7px 13px; border-radius: 999px;
+  }
+  .badge b { color: #A78BFA; font-weight: 700; }
+  h1 {
+    font-size: 62px; line-height: 1.04; letter-spacing: -2.4px; font-weight: 800;
+    margin-bottom: 22px;
+  }
+  h1 .grad {
+    background: linear-gradient(92deg, #A78BFA 0%, #67E8F9 55%, #86EFAC 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    font-size: 21px; line-height: 1.45; color: #A1A1AA; max-width: 640px;
+    margin-bottom: 30px;
+  }
+  .sub b { color: #E4E4E7; font-weight: 600; }
+  .chips { display: flex; gap: 12px; margin-bottom: 36px; }
+  .chip {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
+    padding: 11px 16px; border-radius: 12px; font-size: 15px; color: #D4D4D8;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #86EFAC; box-shadow: 0 0 12px #86EFAC; }
+  .foot { display: flex; align-items: center; gap: 14px; color: #71717A; font-size: 15px; }
+  .foot code { color: #A1A1AA; font-family: "Noto Sans Mono", monospace; font-size: 14px; }
+  .phone {
+    position: absolute; right: 74px; top: 46px; width: 300px; height: 556px;
+    background: #0B0B10; border: 1px solid rgba(255,255,255,.14);
+    border-radius: 42px; padding: 14px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 10px rgba(255,255,255,.03),
+                0 0 70px rgba(124,92,255,.28);
+    transform: rotate(3deg);
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 30px; overflow: hidden;
+    background: linear-gradient(180deg, #111117 0%, #0A0A0E 100%);
+    border: 1px solid rgba(255,255,255,.06); padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .notch {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    width: 74px; height: 7px; border-radius: 99px; background: #1F1F27;
+  }
+  .sbar { display: flex; justify-content: space-between; font-size: 10px; color: #71717A; }
+  .apptitle { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+  .apptitle .name { font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+  .apptitle .pill {
+    font-size: 9px; color: #86EFAC; background: rgba(134,239,172,.10);
+    border: 1px solid rgba(134,239,172,.25); padding: 4px 8px; border-radius: 99px;
+  }
+  .statrow { display: flex; gap: 8px; }
+  .stat {
+    flex: 1; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    border-radius: 13px; padding: 10px 10px 9px;
+  }
+  .stat .n { font-size: 19px; font-weight: 800; letter-spacing: -.6px; }
+  .stat .l { font-size: 9px; color: #8A8A94; margin-top: 2px; }
+  .label { font-size: 9px; letter-spacing: 1.4px; color: #71717A; text-transform: uppercase; margin-top: 4px; }
+  .row {
+    display: flex; align-items: center; gap: 9px;
+    background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06);
+    border-radius: 11px; padding: 9px 10px;
+  }
+  .row .ico { width: 18px; height: 18px; border-radius: 6px; }
+  .row .t { font-size: 11px; font-weight: 600; }
+  .row .s { font-size: 8.5px; color: #71717A; margin-top: 1px; }
+  .row .tag { margin-left: auto; font-size: 8px; color: #A78BFA; background: rgba(167,139,250,.12); padding: 3px 6px; border-radius: 5px; }
+  .keybox {
+    margin-top: auto; background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(34,211,238,.10));
+    border: 1px solid rgba(167,139,250,.30); border-radius: 13px; padding: 11px 12px;
+  }
+  .keybox .k { font-size: 9px; color: #C4B5FD; letter-spacing: .8px; text-transform: uppercase; }
+  .keybox .v { font-family: monospace; font-size: 11px; color: #E4E4E7; margin-top: 5px; }
+  .tabs { display: flex; justify-content: space-between; padding: 10px 8px 2px; border-top: 1px solid rgba(255,255,255,.06); margin-top: 8px; }
+  .tab { font-size: 8px; color: #52525B; text-align: center; }
+  .tab.on { color: #A78BFA; }
+</style>
+</head>
+<body>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="grid"></div>
+
+  <div class="wrap">
+    <div class="left">
+      <div class="badges">
+        <span class="badge"><b>MIT</b> · open source</span>
+        <span class="badge">Android 7+</span>
+        <span class="badge">arm64</span>
+      </div>
+      <h1>The whole LLM API stack,<br><span class="grad">inside one APK.</span></h1>
+      <p class="sub">Node.js 24, <b>87 free LLM providers</b> and the full FreeLLMAPI
+        dashboard — running on your phone. No Termux, no PC, no Docker.</p>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span>OpenAI-compatible /v1</span>
+        <span class="chip">SQLite on-device</span>
+        <span class="chip">40 MB APK</span>
+      </div>
+      <div class="foot">
+        <code>github.com/rawatriya7514-lab/freellmapi-android</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
+      <div class="apptitle">
+        <span class="name">FreeLLMAPI</span>
+        <span class="pill">server · :3001</span>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="n">87</div><div class="l">providers</div></div>
+        <div class="stat"><div class="n">1,313</div><div class="l">endpoints</div></div>
+        <div class="stat"><div class="n">auto</div><div class="l">routing</div></div>
+      </div>
+      <div class="label">Models</div>
+      <div class="row">
+        <div class="ico" style="background:linear-gradient(135deg,#A78BFA,#6D28D9)"></div>
+        <div><div class="t">Claude · free tier</div><div class="s">anthropic · 200k ctx</div></div>
+        <span class="tag">auto</span>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:linear-gradient(135deg,#67E8F9,#0E7490)"></div>
+        <div><div class="t">GPT · free tier</div><div class="s">openai · tools</div></div>
+        <span class="tag">auto</span>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:linear-gradient(135deg,#86EFAC,#15803D)"></div>
+        <div><div class="t">Gemini · free tier</div><div class="s">google · vision</div></div>
+        <span class="tag">auto</span>
+      </div>
+      <div class="keybox">
+        <div class="k">Unified API key</div>
+        <div class="v">sk-••••••••••••••••••••</div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">Models</span><span class="tab">Keys</span>
+        <span class="tab">Usage</span><span class="tab">Playground</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

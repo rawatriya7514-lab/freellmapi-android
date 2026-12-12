@@ -1,4 +1,8 @@
-# FreeLLMAPI for Android — 2.0.1 (standalone)
+# FreeLLMAPI for Android — 2.0.1 (standalone APK)
+
+![FreeLLMAPI for Android — the whole LLM API stack inside one APK](https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png)
+
+**FreeLLMAPI APK for Android** — Node.js 24, 87 free LLM providers and the full dashboard inside one 40 MB APK. No Termux, no PC, no root.
 
 Fixes the crash from 2.0.0 and keeps the whole stack inside the APK: **Node.js runtime + FreeLLMAPI server + SQLite + dashboard**. No Termux, no PC, no setup commands.
 
