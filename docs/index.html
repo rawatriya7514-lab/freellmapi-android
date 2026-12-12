@@ -29,7 +29,9 @@
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background:var(--bg); color:var(--fg); line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
+  img { max-width:100%; height:auto; }
   a { color:inherit; }
   .glow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
   .glow::before, .glow::after { content:""; position:absolute; border-radius:50%; filter:blur(110px); }
@@ -43,7 +45,7 @@
   nav { display:flex; gap:22px; font-size:14px; color:var(--muted); }
   nav a { text-decoration:none; }
   nav a:hover { color:var(--fg); }
-  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:56px 0 40px; }
+  .hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:48px; align-items:center; padding:56px 0 40px; }
   .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
   .badge { font-size:12px; font-weight:600; color:#D4D4D8; border:1px solid var(--line); background:rgba(255,255,255,.04); padding:6px 11px; border-radius:999px; }
   .badge b { color:var(--violet); }
@@ -61,18 +63,19 @@
   section { padding:56px 0; border-top:1px solid var(--line); }
   h2 { font-size:30px; letter-spacing:-.8px; margin-bottom:10px; }
   .sub { color:var(--muted); max-width:720px; margin-bottom:28px; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
   .card .ico { font-size:20px; margin-bottom:10px; }
   .card h3 { font-size:15px; margin-bottom:6px; }
   .card p { font-size:14px; color:var(--muted); }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table { width:100%; border-collapse:collapse; font-size:14px; min-width:680px; }
   th, td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.7px; }
   td:first-child { color:var(--muted); }
   .yes { color:var(--green); font-weight:700; }
   .no { color:#F87171; }
-  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:s; }
+  .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:s; }
   .step { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
   .step::before { counter-increment:s; content:counter(s); display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:8px; background:rgba(167,139,250,.14); color:var(--violet); font-weight:800; font-size:13px; margin-bottom:10px; }
   .step p { font-size:14px; color:var(--muted); }
@@ -214,6 +217,7 @@
     <section id="why">
       <h2>How it compares</h2>
       <p class="sub">Same server, four ways to run it. Pick the one that matches your hardware.</p>
+      <div class="table-wrap">
       <table>
         <thead><tr><th></th><th>This APK</th><th>Termux guide</th><th>Docker / PC</th><th>Official Play app</th></tr></thead>
         <tbody>
@@ -225,6 +229,7 @@
           <tr><td>Root</td><td class="yes">No</td><td>No</td><td>No</td><td>No</td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section id="install">
