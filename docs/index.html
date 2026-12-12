@@ -98,6 +98,39 @@
     .grid, .steps { grid-template-columns:1fr; }
     h1 { font-size:32px; }
   }
+
+  /* ===== Motion system ===== */
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; }
+    to   { opacity:1; }
+  }
+  @keyframes pulseGlow {
+    0%,100% { box-shadow:0 0 0 rgba(124,92,255,.45); }
+    50%     { box-shadow:0 0 30px rgba(124,92,255,.35); }
+  }
+  @keyframes float {
+    0%,100% { transform:translateY(0); }
+    50%     { transform:translateY(-6px); }
+  }
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal.stagger-1 { transition-delay:.08s; }
+  .reveal.stagger-2 { transition-delay:.16s; }
+  .reveal.stagger-3 { transition-delay:.24s; }
+  .reveal.stagger-4 { transition-delay:.32s; }
+  .reveal.stagger-5 { transition-delay:.40s; }
+  .reveal.stagger-6 { transition-delay:.48s; }
+  .btn { transition:transform .2s ease,box-shadow .2s ease,filter .2s ease; }
+  .btn:active { transform:scale(.97); }
+  .btn.primary:hover { box-shadow:0 14px 38px rgba(124,92,255,.5); filter:brightness(1.05); }
+  .card { transition:transform .25s ease,border-color .25s ease; }
+  .card:hover { transform:translateY(-4px); border-color:rgba(124,92,255,.45); }
+  .hero img { animation:float 6s ease-in-out infinite; }
+  .brand span { animation:pulseGlow 4s ease-in-out infinite; }
 </style>
 <script type="application/ld+json">
 {
@@ -190,61 +223,61 @@
   <main>
     <section class="hero" style="border-top:none; padding-top:40px;">
       <div>
-        <div class="badges">
+        <div class="badges reveal stagger-1">
           <span class="badge"><b>MIT</b> · open source</span>
           <span class="badge">Android 7+</span>
           <span class="badge">arm64</span>
           <span class="badge">v2.1.0</span>
         </div>
-        <h1>The whole LLM API stack, <span class="grad">inside one APK.</span></h1>
-        <p class="lead"><b>10.1 billion tokens per month. 87 free LLM providers.
+        <h1 class="reveal stagger-2">The whole LLM API stack, <span class="grad">inside one APK.</span></h1>
+        <p class="lead reveal stagger-3"><b>10.1 billion tokens per month. 87 free LLM providers.
           1,313 free model endpoints. One OpenAI-compatible endpoint.</b>
           FreeLLMAPI normally needs Docker, a PC or a Termux setup — this build puts
           the whole stack, including <b>Node.js 24</b> and the dashboard, on your phone.</p>
-        <div class="cta">
+        <div class="cta reveal stagger-4">
           <a class="btn primary" href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">⬇ Download APK (43 MB)</a>
           <a class="btn ghost" href="https://github.com/rawatriya7514-lab/freellmapi-android">View source</a>
         </div>
-        <p class="tiny">No Termux · No PC · No Docker · No root · No account</p>
+        <p class="tiny reveal stagger-5">No Termux · No PC · No Docker · No root · No account</p>
       </div>
-      <img src="assets/hero.png" alt="FreeLLMAPI Android dashboard running on a phone — 87 providers, 1,313 endpoints, unified API key" width="1280" height="640">
+      <img class="reveal stagger-6" src="assets/hero.png" alt="FreeLLMAPI Android dashboard running on a phone — 87 providers, 1,313 endpoints, unified API key" width="1280" height="640">
     </section>
 
     <section id="features">
-      <h2>Everything, on the device</h2>
-      <p class="sub">This is the real self-hosted stack — not a thin client pointing at someone else's server.</p>
+      <h2 class="reveal stagger-1">Everything, on the device</h2>
+      <p class="sub reveal stagger-2">This is the real self-hosted stack — not a thin client pointing at someone else's server.</p>
       <div class="grid">
-        <div class="card"><div class="ico">🧠</div><h3>One key, every provider</h3><p>Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free tiers, GitHub Models and more, behind one endpoint.</p></div>
-        <div class="card"><div class="ico">🔀</div><h3>Smart routing + failover</h3><p>Picks a model with quota left and retries the next provider when one is rate-limited.</p></div>
-        <div class="card"><div class="ico">📊</div><h3>Full dashboard</h3><p>Models, Keys, Usage, Playground and settings — the same web UI as the upstream project.</p></div>
-        <div class="card"><div class="ico">🔐</div><h3>Encrypted keys</h3><p>Provider keys are encrypted at rest. The encryption key is generated on first launch and never leaves the phone.</p></div>
-        <div class="card"><div class="ico">🗄️</div><h3>On-device SQLite</h3><p>Node's built-in <code>node:sqlite</code> — no native database build, data survives app updates.</p></div>
-        <div class="card"><div class="ico">📴</div><h3>Local by design</h3><p>The API listens on <code>127.0.0.1</code>. Other apps on the phone can use it; the network cannot.</p></div>
+        <div class="card reveal stagger-3"><div class="ico">🧠</div><h3>One key, every provider</h3><p>Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free tiers, GitHub Models and more, behind one endpoint.</p></div>
+        <div class="card reveal stagger-4"><div class="ico">🔀</div><h3>Smart routing + failover</h3><p>Picks a model with quota left and retries the next provider when one is rate-limited.</p></div>
+        <div class="card reveal stagger-5"><div class="ico">📊</div><h3>Full dashboard</h3><p>Models, Keys, Usage, Playground and settings — the same web UI as the upstream project.</p></div>
+        <div class="card reveal stagger-6"><div class="ico">🔐</div><h3>Encrypted keys</h3><p>Provider keys are encrypted at rest. The encryption key is generated on first launch and never leaves the phone.</p></div>
+        <div class="card reveal stagger-1"><div class="ico">🗄️</div><h3>On-device SQLite</h3><p>Node's built-in <code>node:sqlite</code> — no native database build, data survives app updates.</p></div>
+        <div class="card reveal stagger-2"><div class="ico">📴</div><h3>Local by design</h3><p>The API listens on <code>127.0.0.1</code>. Other apps on the phone can use it; the network cannot.</p></div>
       </div>
     </section>
 
     <section id="providers">
-      <h2>87 free LLM providers, one API key</h2>
-      <p class="sub">The router spreads 10.1 billion free tokens per month across 1,313+ free model endpoints from the providers below — and fails over automatically when one is rate-limited.</p>
+      <h2 class="reveal stagger-1">87 free LLM providers, one API key</h2>
+      <p class="sub reveal stagger-2">The router spreads 10.1 billion free tokens per month across 1,313+ free model endpoints from the providers below — and fails over automatically when one is rate-limited.</p>
       <div class="grid">
-        <div class="card"><div class="ico">✨</div><h3>Google AI Studio</h3><p>Free Gemini API key routed through one local endpoint.</p></div>
-        <div class="card"><div class="ico">🧭</div><h3>OpenRouter</h3><p>Every free-model tier behind your OpenAI-compatible /v1.</p></div>
-        <div class="card"><div class="ico">⚡</div><h3>Groq</h3><p>Free LPU inference, quota-aware routing included.</p></div>
-        <div class="card"><div class="ico">🚀</div><h3>Cerebras</h3><p>Wafer-scale speed on the free tier, no extra setup.</p></div>
-        <div class="card"><div class="ico">🌬️</div><h3>Mistral AI</h3><p>Free La Plateforme endpoints in the same catalog.</p></div>
-        <div class="card"><div class="ico">🐙</div><h3>GitHub Models</h3><p>Your GitHub token unlocks free frontier-model calls.</p></div>
-        <div class="card"><div class="ico">🤗</div><h3>Hugging Face</h3><p>Serverless inference routers, free tier supported.</p></div>
-        <div class="card"><div class="ico">🌊</div><h3>SambaNova &amp; Cohere</h3><p>Free cloud endpoints alongside the rest of the catalog.</p></div>
-        <div class="card"><div class="ico">☀️</div><h3>Cloudflare Workers AI</h3><p>10k free neurons a day, same unified key.</p></div>
-        <div class="card"><div class="ico">🟩</div><h3>NVIDIA NIM</h3><p>Free hosted model APIs, automatic failover.</p></div>
-        <div class="card"><div class="ico">➕</div><h3>Custom endpoints</h3><p>Any OpenAI-compatible URL can be added from the dashboard.</p></div>
-        <div class="card"><div class="ico">🔀</div><h3>Smart quota routing</h3><p>Picks a model with quota left, retries the next provider on 429s.</p></div>
+        <div class="card reveal stagger-3"><div class="ico">✨</div><h3>Google AI Studio</h3><p>Free Gemini API key routed through one local endpoint.</p></div>
+        <div class="card reveal stagger-4"><div class="ico">🧭</div><h3>OpenRouter</h3><p>Every free-model tier behind your OpenAI-compatible /v1.</p></div>
+        <div class="card reveal stagger-5"><div class="ico">⚡</div><h3>Groq</h3><p>Free LPU inference, quota-aware routing included.</p></div>
+        <div class="card reveal stagger-6"><div class="ico">🚀</div><h3>Cerebras</h3><p>Wafer-scale speed on the free tier, no extra setup.</p></div>
+        <div class="card reveal stagger-1"><div class="ico">🌬️</div><h3>Mistral AI</h3><p>Free La Plateforme endpoints in the same catalog.</p></div>
+        <div class="card reveal stagger-2"><div class="ico">🐙</div><h3>GitHub Models</h3><p>Your GitHub token unlocks free frontier-model calls.</p></div>
+        <div class="card reveal stagger-3"><div class="ico">🤗</div><h3>Hugging Face</h3><p>Serverless inference routers, free tier supported.</p></div>
+        <div class="card reveal stagger-4"><div class="ico">🌊</div><h3>SambaNova &amp; Cohere</h3><p>Free cloud endpoints alongside the rest of the catalog.</p></div>
+        <div class="card reveal stagger-5"><div class="ico">☀️</div><h3>Cloudflare Workers AI</h3><p>10k free neurons a day, same unified key.</p></div>
+        <div class="card reveal stagger-6"><div class="ico">🟩</div><h3>NVIDIA NIM</h3><p>Free hosted model APIs, automatic failover.</p></div>
+        <div class="card reveal stagger-1"><div class="ico">➕</div><h3>Custom endpoints</h3><p>Any OpenAI-compatible URL can be added from the dashboard.</p></div>
+        <div class="card reveal stagger-2"><div class="ico">🔀</div><h3>Smart quota routing</h3><p>Picks a model with quota left, retries the next provider on 429s.</p></div>
       </div>
     </section>
 
     <section id="why">
-      <h2>How it compares</h2>
-      <p class="sub">Same server, four ways to run it. Pick the one that matches your hardware.</p>
+      <h2 class="reveal stagger-1">How it compares</h2>
+      <p class="sub reveal stagger-2">Same server, four ways to run it. Pick the one that matches your hardware.</p>
       <div class="table-wrap">
       <table>
         <thead><tr><th></th><th>This APK</th><th>Termux guide</th><th>Docker / PC</th><th>Official Play app</th></tr></thead>
@@ -261,8 +294,8 @@
     </section>
 
     <section id="install">
-      <h2>Install in four steps</h2>
-      <p class="sub">Sideload only — the app is not on Google Play.</p>
+      <h2 class="reveal stagger-1">Install in four steps</h2>
+      <p class="sub reveal stagger-2">Sideload only — the app is not on Google Play.</p>
       <div class="steps">
         <div class="step"><p>Download <b>FreeLLMAPI-2.1.0.apk</b> from the latest release.</p></div>
         <div class="step"><p>Allow "install unknown apps" for your browser or file manager.</p></div>
@@ -273,8 +306,8 @@
     </section>
 
     <section id="api">
-      <h2>Use the API</h2>
-      <p class="sub">Any app on the same phone can call it. The unified key is on the dashboard's Keys page.</p>
+      <h2 class="reveal stagger-1">Use the API</h2>
+      <p class="sub reveal stagger-2">Any app on the same phone can call it. The unified key is on the dashboard's Keys page.</p>
 <pre><code>curl http://127.0.0.1:3001/v1/chat/completions \
   -H "Authorization: Bearer $FREEAPI_KEY" \
   -H "Content-Type: application/json" \
@@ -283,8 +316,8 @@
     </section>
 
     <section id="tools">
-      <h2>Connect your tools to the local API</h2>
-      <p class="sub">Anything that speaks the OpenAI protocol can point at <code>http://127.0.0.1:3001/v1</code> — coding agents, chat frontends and SDKs. Copy the unified key from the dashboard's Keys page.</p>
+      <h2 class="reveal stagger-1">Connect your tools to the local API</h2>
+      <p class="sub reveal stagger-2">Anything that speaks the OpenAI protocol can point at <code>http://127.0.0.1:3001/v1</code> — coding agents, chat frontends and SDKs. Copy the unified key from the dashboard's Keys page.</p>
       <div class="table-wrap">
       <table>
         <thead><tr><th>Tool</th><th>Base URL</th><th>API key</th><th>Where to set it</th></tr></thead>
@@ -308,14 +341,14 @@ print(client.chat.completions.create(
     </section>
 
     <section id="faq">
-      <h2>FAQ</h2>
-      <details open><summary>Is there a FreeLLMAPI APK for Android?</summary><p>Yes. This project ships a standalone APK that contains the complete FreeLLMAPI server and dashboard, not just a remote client. Download it from the GitHub releases page.</p></details>
-      <details><summary>Can I run FreeLLMAPI on Android without Termux?</summary><p>Yes. The Node.js runtime, FreeLLMAPI server and dashboard are bundled inside the APK, so there is no <code>pkg install</code>, <code>npm install</code> or terminal. Install the APK and open it.</p></details>
-      <details><summary>Is this the official FreeLLMAPI app?</summary><p>No. It is an unofficial MIT-licensed packaging of the open-source FreeLLMAPI server by Tashfeen Ahmed. The official Google Play app is a separate native chat client whose LAN API server is a premium feature.</p></details>
-      <details><summary>Does it need root or a PC?</summary><p>No. No root, PC, Docker or VPS. A normal sideloaded APK is enough; the phone does all the work.</p></details>
-      <details><summary>Which models and providers are supported?</summary><p>The upstream catalog, reported in December 2026 as 87 free providers and 1,313 free model endpoints, plus any custom OpenAI-compatible endpoint.</p></details>
-      <details><summary>Can my laptop use the API over Wi-Fi?</summary><p>Not by default: the server binds <code>127.0.0.1</code> because the dashboard can export keys. For LAN access, use the upstream Termux guide with <code>HOST=0.0.0.0</code>, or point this app at a remote server via Server URL.</p></details>
-      <details><summary>Does the app show ads?</summary><p>Yes. Version 2.1.0 adds a small Google Mobile Ads banner at the bottom and one interstitial per session. Ads never sit between the app and the local API: requests to <code>127.0.0.1:3001</code> do not touch the ads SDK, and your provider keys are never sent to Google.</p></details>
+      <h2 class="reveal stagger-1">FAQ</h2>
+      <details open class="reveal stagger-2"><summary>Is there a FreeLLMAPI APK for Android?</summary><p>Yes. This project ships a standalone APK that contains the complete FreeLLMAPI server and dashboard, not just a remote client. Download it from the GitHub releases page.</p></details>
+      <details class="reveal stagger-3"><summary>Can I run FreeLLMAPI on Android without Termux?</summary><p>Yes. The Node.js runtime, FreeLLMAPI server and dashboard are bundled inside the APK, so there is no <code>pkg install</code>, <code>npm install</code> or terminal. Install the APK and open it.</p></details>
+      <details class="reveal stagger-4"><summary>Is this the official FreeLLMAPI app?</summary><p>No. It is an unofficial MIT-licensed packaging of the open-source FreeLLMAPI server by Tashfeen Ahmed. The official Google Play app is a separate native chat client whose LAN API server is a premium feature.</p></details>
+      <details class="reveal stagger-5"><summary>Does it need root or a PC?</summary><p>No. No root, PC, Docker or VPS. A normal sideloaded APK is enough; the phone does all the work.</p></details>
+      <details class="reveal stagger-6"><summary>Which models and providers are supported?</summary><p>The upstream catalog, reported in December 2026 as 87 free providers and 1,313 free model endpoints, plus any custom OpenAI-compatible endpoint.</p></details>
+      <details class="reveal stagger-1"><summary>Can my laptop use the API over Wi-Fi?</summary><p>Not by default: the server binds <code>127.0.0.1</code> because the dashboard can export keys. For LAN access, use the upstream Termux guide with <code>HOST=0.0.0.0</code>, or point this app at a remote server via Server URL.</p></details>
+      <details class="reveal stagger-2"><summary>Does the app show ads?</summary><p>Yes. Version 2.1.0 adds a small Google Mobile Ads banner at the bottom and one interstitial per session. Ads never sit between the app and the local API: requests to <code>127.0.0.1:3001</code> do not touch the ads SDK, and your provider keys are never sent to Google.</p></details>
     </section>
   </main>
 
@@ -324,5 +357,15 @@ print(client.chat.completions.create(
     <p style="margin-top:8px;"><a href="https://github.com/rawatriya7514-lab/freellmapi-android">GitHub</a> · <a href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">Releases</a> · <a href="without-termux.html">Install guide</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/rawatriya7514-lab/freellmapi-android/blob/main/llms.txt">llms.txt</a></p>
   </footer>
 </div>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
