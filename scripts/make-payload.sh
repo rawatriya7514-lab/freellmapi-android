@@ -34,11 +34,15 @@ cp -r "$SRC/client/dist" "$PAYLOAD/client/"
 rm -f "$PAYLOAD/.npm-files"
 
 # Docs, type declarations, source maps and test fixtures are dead weight on a
-# phone and make first-launch extraction noticeably slower.
-find "$PAYLOAD" -type f \( -name "*.md" -o -name "*.d.ts" -o -name "*.map" \
+# phone — but ONLY inside node_modules. server/dist/docs is real runtime code
+# (the /docs route imports dist/docs/openapi.js), so never touch the build.
+NM="$PAYLOAD/node_modules"
+find "$NM" -type f \( -name "*.md" -o -name "*.d.ts" -o -name "*.map" \
   -o -name "*.markdown" -o -name "LICENSE*" -o -name "*.txt" \) -delete 2>/dev/null || true
-find "$PAYLOAD" -type d \( -name test -o -name tests -o -name __tests__ \
+find "$NM" -type d \( -name test -o -name tests -o -name __tests__ \
   -o -name docs -o -name example -o -name examples \) -prune -exec rm -rf {} + 2>/dev/null || true
+
+find "$PAYLOAD/server/dist" -type f \( -name "*.d.ts" -o -name "*.map" \) -delete 2>/dev/null || true
 
 ( cd "$PAYLOAD" && zip -qr "$OLDPWD/assets/payload.zip" . )
 

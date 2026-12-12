@@ -9,8 +9,8 @@ BT="$SDK/build-tools/34.0.0"
 PLATFORM="$SDK/platforms/android-35/android.jar"
 MIN_SDK=24
 TARGET_SDK=34
-VERSION_CODE="${VERSION_CODE:-2}"
-VERSION_NAME="${VERSION_NAME:-2.0.0}"
+VERSION_CODE="${VERSION_CODE:-3}"
+VERSION_NAME="${VERSION_NAME:-2.0.1}"
 
 KS_DIR="$HOME/.freellmapi-keystore"
 KS="$KS_DIR/release.jks"

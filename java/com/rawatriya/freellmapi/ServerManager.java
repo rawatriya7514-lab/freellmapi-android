@@ -28,7 +28,7 @@ import java.util.zip.ZipInputStream;
 final class ServerManager {
 
     static final int PORT = 3001;
-    private static final String PAYLOAD_VERSION = "2.0.0";
+    private static final String PAYLOAD_VERSION = "2.0.1";
 
     interface Progress {
         void update(String message);

@@ -43,7 +43,7 @@ dashboard are the upstream ones — same models, keys, playground, usage pages.
 
 ## Install
 
-1. Grab `FreeLLMAPI-2.0.0.apk` from [Releases](../../releases/latest).
+1. Grab `FreeLLMAPI-2.0.1.apk` from [Releases](../../releases/latest).
 2. Allow "install unknown apps" for your browser or file manager.
 3. Open the app. First launch takes 10–30 s while the payload is extracted.
 4. The dashboard opens on `http://127.0.0.1:3001`. The first-run setup code, if
