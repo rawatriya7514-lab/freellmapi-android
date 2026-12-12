@@ -1,0 +1,86 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Build FreeLLMAPI Android APK without Gradle (aapt2 + javac + d8 + apksigner).
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+SDK="${ANDROID_HOME:-$HOME/android-sdk}"
+BT="$SDK/build-tools/34.0.0"
+PLATFORM="$SDK/platforms/android-35/android.jar"
+MIN_SDK=24
+TARGET_SDK=34
+VERSION_CODE="${VERSION_CODE:-1}"
+VERSION_NAME="${VERSION_NAME:-1.0.0}"
+
+KS_DIR="$HOME/.freellmapi-keystore"
+KS="$KS_DIR/release.jks"
+KS_PASS="${KS_PASS:-freellmapi}"
+
+OUT=build
+APK_NAME="FreeLLMAPI-${VERSION_NAME}.apk"
+
+command -v rsvg-convert >/dev/null || { echo "rsvg-convert missing"; exit 1; }
+[ -f "$PLATFORM" ] || { echo "android.jar missing: $PLATFORM"; exit 1; }
+
+echo "==> 1/6 icons"
+python3 scripts/make_icons.py "$(command -v rsvg-convert)"
+
+echo "==> 2/6 clean"
+rm -rf "$OUT"
+mkdir -p "$OUT/compiled" "$OUT/classes" "$OUT/gen" "$OUT/dex"
+
+echo "==> 3/6 resources"
+"$BT/aapt2" compile --dir res -o "$OUT/compiled/res.zip"
+"$BT/aapt2" link \
+  -o "$OUT/app-unsigned.apk" \
+  -I "$PLATFORM" \
+  --manifest AndroidManifest.xml \
+  -R "$OUT/compiled/res.zip" \
+  --java "$OUT/gen" \
+  --auto-add-overlay \
+  --min-sdk-version "$MIN_SDK" \
+  --target-sdk-version "$TARGET_SDK" \
+  --version-code "$VERSION_CODE" \
+  --version-name "$VERSION_NAME"
+
+echo "==> 4/6 compile java"
+javac -nowarn --release 8 \
+  -classpath "$PLATFORM" \
+  -d "$OUT/classes" \
+  $(find java "$OUT/gen" -name '*.java')
+
+( cd "$OUT/classes" && jar cf ../classes.jar . )
+
+echo "==> 5/6 dex"
+"$BT/d8" --lib "$PLATFORM" --min-api "$MIN_SDK" --release \
+  --output "$OUT/dex" "$OUT/classes.jar"
+
+( cd "$OUT" && zip -q -0 -j app-unsigned.apk dex/classes.dex )
+
+echo "==> 6/6 sign"
+# aapt2 already stores resources.arsc uncompressed and 4-byte aligned, which is
+# the only alignment Android enforces (API 30+). Termux ships a no-op zipalign
+# stub, so there is nothing to run here.
+
+if [ ! -f "$KS" ]; then
+  echo "    creating release keystore at $KS"
+  mkdir -p "$KS_DIR"
+  keytool -genkeypair -v -keystore "$KS" -alias freellmapi \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass "$KS_PASS" -keypass "$KS_PASS" \
+    -dname "CN=FreeLLMAPI Android, OU=Personal Build, O=rawatriya, L=NA, S=NA, C=IN" \
+    >/dev/null
+fi
+
+rm -f "$OUT/$APK_NAME"
+"$BT/apksigner" sign \
+  --ks "$KS" --ks-key-alias freellmapi \
+  --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
+  --min-sdk-version "$MIN_SDK" \
+  --out "$OUT/$APK_NAME" "$OUT/app-unsigned.apk"
+
+"$BT/apksigner" verify --print-certs "$OUT/$APK_NAME" | head -5
+
+echo
+echo "APK: $(pwd)/$OUT/$APK_NAME"
+ls -lh "$OUT/$APK_NAME"
