@@ -4,6 +4,10 @@
 
 > Show HN: FreeLLMAPI server running entirely on an Android phone
 
+**First line of the text:**
+
+> **10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
+
 **URL**
 
 > https://github.com/rawatriya7514-lab/freellmapi-android

@@ -6,9 +6,15 @@
 
 **Tags:** android, node, opensource, ai
 
+**Stats line (use verbatim):**
+
+> **10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
+
 **Cover:** `repo-assets/hero.png`
 
 ---
+
+> **10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
 
 FreeLLMAPI is an open-source project that aggregates free LLM provider tiers
 behind a single OpenAI-compatible `/v1` endpoint. It is usually deployed with

@@ -4,6 +4,10 @@ One subreddit per day. Read the rules of each before posting — some require
 flair, some restrict self-promotion to weekly threads. Always disclose that this
 is an unofficial packaging and that the upstream project is MIT.
 
+Use this exact line somewhere in every post:
+
+> **10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
+
 ---
 
 ## r/selfhosted

@@ -5,6 +5,10 @@ Rules of engagement: **help first, link second**. Never post the same text in
 two subreddits on the same day, always disclose that this is an unofficial
 packaging, and answer every comment for the first two hours.
 
+## Stats line (use verbatim everywhere)
+
+> **10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
+
 ## Positioning (one sentence)
 
 > The whole FreeLLMAPI stack — Node.js, 87 free LLM providers and the dashboard —

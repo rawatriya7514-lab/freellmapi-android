@@ -6,6 +6,8 @@ Your phone can run the whole LLM API stack.
 
 Not a client. The actual server:
 
+10.1 billion tokens/month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.
+
 • Node.js 24
 • 87 free LLM providers
 • Full dashboard

@@ -6,6 +6,8 @@ I put an entire LLM API gateway inside an Android APK.
 
 Not a client that talks to someone else's server — the server itself:
 
+10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.
+
 • Node.js 24 runtime
 • 87 free LLM providers
 • Full web dashboard
