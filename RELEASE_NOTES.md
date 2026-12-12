@@ -34,5 +34,5 @@ npm run dev
 
 - Android 7.0+ (minSdk 24, targetSdk 34)
 - Package `com.rawatriya.freellmapi`, signed with v2 + v3 schemes
-- SHA-256 of this APK: see the asset below
+- SHA-256: `b9e92b3209dc5a8a084f373bfdfe3a59560283a70162715a67ded42032af915f` (also in the .sha256 asset)
 - Unofficial personal build. FreeLLMAPI is MIT, © Tashfeen Ahmed.
