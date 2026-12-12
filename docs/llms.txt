@@ -87,6 +87,7 @@ Termux guide with `HOST=0.0.0.0`, or point the app at a remote server via
 - [Website](https://rawatriya7514-lab.github.io/freellmapi-android/)
 - [Repository](https://github.com/rawatriya7514-lab/freellmapi-android)
 - [Guide: FreeLLMAPI without Termux](https://rawatriya7514-lab.github.io/freellmapi-android/without-termux.html)
+- [Privacy policy](https://rawatriya7514-lab.github.io/freellmapi-android/privacy.html)
 - [Latest release](https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest)
 - [Upstream FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)
 - [Upstream catalog](https://freellmapi.co/)

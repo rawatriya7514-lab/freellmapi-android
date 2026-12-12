@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — FreeLLMAPI for Android</title>
+<meta name="description" content="FreeLLMAPI for Android privacy policy: provider keys stay encrypted on the device, the local API is not proxied, and Google Mobile Ads handles advertising data.">
+<link rel="canonical" href="https://rawatriya7514-lab.github.io/freellmapi-android/privacy.html">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy policy — FreeLLMAPI for Android">
+<meta property="og:description" content="What stays on your phone, and what Google Mobile Ads processes.">
+<meta property="og:image" content="https://rawatriya7514-lab.github.io/freellmapi-android/assets/hero.png">
+<meta property="og:url" content="https://rawatriya7514-lab.github.io/freellmapi-android/privacy.html">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { --bg:#07070A; --panel:#0E0E14; --line:rgba(255,255,255,.09); --fg:#FAFAFA; --muted:#A1A1AA; --dim:#71717A; --violet:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; overflow-x:hidden; }
+  a { color:var(--violet); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:760px; margin:0 auto; padding:28px 24px 70px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:44px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--fg); }
+  .brand img { width:28px; height:28px; border-radius:8px; }
+  .brand span { color:var(--dim); font-weight:500; }
+  .back { font-size:14px; color:var(--muted); }
+  h1 { font-size:38px; line-height:1.15; letter-spacing:-1.2px; margin-bottom:10px; }
+  .meta { font-size:13px; color:var(--dim); margin-bottom:32px; }
+  h2 { font-size:22px; letter-spacing:-.4px; margin:36px 0 10px; }
+  p, li { color:#D4D4D8; }
+  p { margin-bottom:14px; }
+  ul { margin:0 0 16px 22px; }
+  li { margin-bottom:8px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; background:rgba(255,255,255,.06); padding:2px 6px; border-radius:5px; }
+  .note { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--violet); border-radius:10px; padding:14px 16px; margin:18px 0; font-size:14.5px; color:var(--muted); }
+  footer { margin-top:54px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--dim); }
+  @media (max-width:560px) { h1 { font-size:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="FreeLLMAPI Android icon"> FreeLLMAPI <span>for Android</span></a>
+    <a class="back" href="./">← Home</a>
+  </header>
+
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="meta">Last updated 12 December 2026 · applies to the APK and this website</p>
+
+    <p>FreeLLMAPI for Android is an unofficial, MIT-licensed packaging of the open-source <a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI</a> server. This page explains what stays on your phone and what the advertising SDK processes.</p>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><strong>Provider API keys</strong> are stored in the app's private SQLite database, encrypted at rest. The encryption key is generated on first launch and kept in the app's private preferences.</li>
+      <li><strong>Models, keys, usage history, logs and playground data</strong> live in the app's private storage. They are included in Android backups only if you enabled app backup for this app.</li>
+      <li><strong>LLM requests and responses</strong> go directly from the app to the providers you configure. This project operates no relay server and receives no copy of them.</li>
+      <li><strong>No account and no analytics of our own.</strong> There is no sign-up, no project-operated telemetry and no project-operated database.</li>
+    </ul>
+
+    <h2>Advertising (Google Mobile Ads)</h2>
+    <p>Since version 2.1.0 the app shows a banner at the bottom of the dashboard and one interstitial per app session. Ads are served by Google Mobile Ads through Google Play services.</p>
+    <p>To serve and measure ads, Google may process data such as your advertising ID, app set ID, IP address, approximate location derived from IP, device and app information, and ad interactions. This processing is governed by Google's policies:</p>
+    <ul>
+      <li><a href="https://policies.google.com/technologies/ads">How Google uses information from sites or apps that use its services</a></li>
+      <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+    </ul>
+    <p>You can reset or delete your advertising ID, and opt out of personalised ads, in <strong>Android Settings → Privacy → Ads</strong>. On devices without Google Play services the app still runs; ads simply do not load.</p>
+    <div class="note">The ads SDK is not in the API path. Requests to <code>127.0.0.1:3001</code> never pass through it, and your provider keys are never sent to Google.</div>
+
+    <h2>Third-party LLM providers</h2>
+    <p>When you add a provider key and send a request, that request goes directly to the provider you chose and is handled under that provider's terms and privacy policy. FreeLLMAPI does not control those providers.</p>
+
+    <h2>Website</h2>
+    <p>This site is served by GitHub Pages. GitHub may log standard request data such as IP address and user agent under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. The site sets no cookies and runs no analytics scripts.</p>
+
+    <h2>Children</h2>
+    <p>The app is a developer tool and is not directed at children under 13.</p>
+
+    <h2>Changes and contact</h2>
+    <p>Material changes will be noted in the release notes and on this page. Questions or requests: open an issue at <a href="https://github.com/rawatriya7514-lab/freellmapi-android/issues">github.com/rawatriya7514-lab/freellmapi-android/issues</a>.</p>
+  </main>
+
+  <footer>
+    <p>FreeLLMAPI is MIT © Tashfeen Ahmed. This packaging is unofficial and also MIT licensed. <a href="./">Home</a> · <a href="without-termux.html">Install guide</a> · <a href="https://github.com/rawatriya7514-lab/freellmapi-android">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
