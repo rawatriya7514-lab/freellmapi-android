@@ -4,12 +4,13 @@
 
 - [x] Keyword-rich repo description (GitHub search + Google snippet)
 - [x] 20 GitHub topics covering product, platform and intent keywords
-- [x] Homepage URL → latest release
+- [x] Homepage URL → SEO landing page (GitHub Pages) with JSON-LD schema
 - [x] README rewritten: direct answer in the first paragraph, comparison table,
       FAQ phrased as real search questions, keywords, alt text on the hero image
 - [x] `llms.txt` — compact citable summary for ChatGPT / Perplexity / Gemini
 - [x] Hero social image (`repo-assets/hero.png`, 1280×640)
 - [x] Release notes with version, SHA-256 and install steps
+- [x] Privacy policy page disclosing Google Mobile Ads
 - [x] Launch copy for HN / Reddit / X / LinkedIn / dev.to
 
 ## Manual, one-time (do these today)
@@ -18,7 +19,7 @@
       `repo-assets/hero.png`. GitHub does not expose this via API.
 - [ ] **Pin the repo** on the profile (`github.com/rawatriya7514-lab`).
 - [ ] **Upload the hero** as the release image (release body already links text;
-      you can drag `hero.png` into the v2.0.1 notes).
+      you can drag `hero.png` into the v2.1.0 notes).
 - [ ] Add the repo link to your GitHub bio ("FreeLLMAPI on Android — standalone APK").
 
 ## Upstream leverage (highest ROI, do carefully)
