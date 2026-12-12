@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeLLMAPI Android APK — run FreeLLMAPI without Termux</title>
-<meta name="description" content="Standalone FreeLLMAPI APK: Node.js, 87 free LLM providers and the full dashboard in one 43 MB Android app. No Termux, no PC, no root.">
-<meta name="keywords" content="FreeLLMAPI Android, FreeLLMAPI APK, FreeLLMAPI without Termux, free LLM API Android, OpenAI-compatible API Android, self-hosted LLM gateway, run LLM API on phone, free AI API no credit card">
+<title>Free LLM API on Android — FreeLLMAPI APK (No Termux)</title>
+<meta name="description" content="Free LLM API on your phone: 10.1B tokens/month, 87 providers, 1,313+ endpoints, one OpenAI-compatible /v1. One 43 MB APK — no Termux, no PC, no root.">
+<meta name="keywords" content="free LLM API, free OpenAI API alternative, OpenAI compatible local endpoint, free AI API for Android, self-hosted LLM gateway Android, run LLM API on Android without Termux, FreeLLMAPI APK, free OpenRouter alternative, Google AI Studio API proxy, free Groq API aggregator, GitHub Models free API, free Gemini API key router, Node.js server APK Android, local AI API server phone, no root AI gateway APK, free API for Cline, free API for Cursor, SillyTavern local API">
 <link rel="canonical" href="https://rawatriya7514-lab.github.io/freellmapi-android/">
 <link rel="icon" href="assets/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FreeLLMAPI Android APK — the whole LLM API stack in one app">
-<meta property="og:description" content="Node.js 24, 87 free LLM providers and the full FreeLLMAPI dashboard on your phone. No Termux, no PC, no root.">
+<meta property="og:title" content="Free LLM API on Android — the whole stack in one 43 MB APK">
+<meta property="og:description" content="10.1B free tokens/month, 87 providers, 1,313+ endpoints behind one OpenAI-compatible /v1 — running on your phone. No Termux, no PC, no root.">
 <meta property="og:image" content="https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png">
 <meta property="og:url" content="https://rawatriya7514-lab.github.io/freellmapi-android/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FreeLLMAPI Android APK — run FreeLLMAPI without Termux">
-<meta name="twitter:description" content="The whole FreeLLMAPI server + dashboard inside one APK. 87 free LLM providers, OpenAI-compatible /v1, no root.">
+<meta name="twitter:title" content="Free LLM API on Android — FreeLLMAPI APK (No Termux)">
+<meta name="twitter:description" content="87 free LLM providers, 10.1B tokens/month, one OpenAI-compatible /v1 endpoint — in a 43 MB APK. No Termux, no PC, no root.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png">
 <style>
   :root {
@@ -114,7 +114,9 @@
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Standalone Android APK that runs the complete FreeLLMAPI server on the phone: Node.js 24 runtime, 87 free LLM providers behind one OpenAI-compatible /v1 endpoint, SQLite database and the full web dashboard. No Termux, no PC, no Docker, no root.",
+  "description": "Free LLM API for Android: a standalone APK that runs the complete FreeLLMAPI server on the phone. 10.1 billion free tokens per month across 87 free LLM providers and 1,313+ free model endpoints behind one OpenAI-compatible /v1 endpoint at 127.0.0.1:3001. Built-in Node.js 24 runtime and SQLite, full web dashboard, encrypted key vault. No Termux, no PC, no Docker, no root.",
+ "featureList": "87 free LLM providers (Google AI Studio, OpenRouter, Groq, Cerebras, Mistral AI, GitHub Models, Hugging Face, SambaNova, Cohere, Cloudflare Workers AI, NVIDIA NIM); 1,313+ free model endpoints; 10.1B free tokens per month; OpenAI-compatible /v1 API; smart quota routing with automatic failover; encrypted local API key vault; local-only 127.0.0.1 privacy; works with Cursor, Cline, Roo Code, SillyTavern, Open WebUI, LangChain and the Python/Node OpenAI SDK; no Termux, no PC, no Docker, no root",
+ "keywords": "free LLM API, free OpenAI API alternative, OpenAI compatible local endpoint, free AI API for Android, self-hosted LLM gateway Android, run LLM API on Android without Termux, free OpenRouter alternative, Google AI Studio API proxy, free Groq API aggregator",
   "featureList": [
     "Run FreeLLMAPI on Android without Termux",
     "87 free LLM providers behind one OpenAI-compatible endpoint",
@@ -212,12 +214,31 @@
       <h2>Everything, on the device</h2>
       <p class="sub">This is the real self-hosted stack — not a thin client pointing at someone else's server.</p>
       <div class="grid">
-        <div class="card"><div class="ico">🧠</div><h3>87 free providers</h3><p>Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free tiers, GitHub Models and more, behind one endpoint.</p></div>
+        <div class="card"><div class="ico">🧠</div><h3>One key, every provider</h3><p>Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free tiers, GitHub Models and more, behind one endpoint.</p></div>
         <div class="card"><div class="ico">🔀</div><h3>Smart routing + failover</h3><p>Picks a model with quota left and retries the next provider when one is rate-limited.</p></div>
         <div class="card"><div class="ico">📊</div><h3>Full dashboard</h3><p>Models, Keys, Usage, Playground and settings — the same web UI as the upstream project.</p></div>
         <div class="card"><div class="ico">🔐</div><h3>Encrypted keys</h3><p>Provider keys are encrypted at rest. The encryption key is generated on first launch and never leaves the phone.</p></div>
         <div class="card"><div class="ico">🗄️</div><h3>On-device SQLite</h3><p>Node's built-in <code>node:sqlite</code> — no native database build, data survives app updates.</p></div>
         <div class="card"><div class="ico">📴</div><h3>Local by design</h3><p>The API listens on <code>127.0.0.1</code>. Other apps on the phone can use it; the network cannot.</p></div>
+      </div>
+    </section>
+
+    <section id="providers">
+      <h2>87 free LLM providers, one API key</h2>
+      <p class="sub">The router spreads 10.1 billion free tokens per month across 1,313+ free model endpoints from the providers below — and fails over automatically when one is rate-limited.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">✨</div><h3>Google AI Studio</h3><p>Free Gemini API key routed through one local endpoint.</p></div>
+        <div class="card"><div class="ico">🧭</div><h3>OpenRouter</h3><p>Every free-model tier behind your OpenAI-compatible /v1.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>Groq</h3><p>Free LPU inference, quota-aware routing included.</p></div>
+        <div class="card"><div class="ico">🚀</div><h3>Cerebras</h3><p>Wafer-scale speed on the free tier, no extra setup.</p></div>
+        <div class="card"><div class="ico">🌬️</div><h3>Mistral AI</h3><p>Free La Plateforme endpoints in the same catalog.</p></div>
+        <div class="card"><div class="ico">🐙</div><h3>GitHub Models</h3><p>Your GitHub token unlocks free frontier-model calls.</p></div>
+        <div class="card"><div class="ico">🤗</div><h3>Hugging Face</h3><p>Serverless inference routers, free tier supported.</p></div>
+        <div class="card"><div class="ico">🌊</div><h3>SambaNova &amp; Cohere</h3><p>Free cloud endpoints alongside the rest of the catalog.</p></div>
+        <div class="card"><div class="ico">☀️</div><h3>Cloudflare Workers AI</h3><p>10k free neurons a day, same unified key.</p></div>
+        <div class="card"><div class="ico">🟩</div><h3>NVIDIA NIM</h3><p>Free hosted model APIs, automatic failover.</p></div>
+        <div class="card"><div class="ico">➕</div><h3>Custom endpoints</h3><p>Any OpenAI-compatible URL can be added from the dashboard.</p></div>
+        <div class="card"><div class="ico">🔀</div><h3>Smart quota routing</h3><p>Picks a model with quota left, retries the next provider on 429s.</p></div>
       </div>
     </section>
 
@@ -259,6 +280,31 @@
   -H "Content-Type: application/json" \
   -d '{"model":"auto","messages":[{"role":"user","content":"hi"}]}'</code></pre>
       <p class="tiny" style="margin-top:12px;">Python: <code>OpenAI(base_url="http://127.0.0.1:3001/v1", api_key="sk-…")</code></p>
+    </section>
+
+    <section id="tools">
+      <h2>Connect your tools to the local API</h2>
+      <p class="sub">Anything that speaks the OpenAI protocol can point at <code>http://127.0.0.1:3001/v1</code> — coding agents, chat frontends and SDKs. Copy the unified key from the dashboard's Keys page.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Base URL</th><th>API key</th><th>Where to set it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Cursor</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td>Settings → Models → OpenAI-compatible override</td></tr>
+          <tr><td><b>Cline / Roo Code</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td>Provider: "OpenAI Compatible" in VS Code settings</td></tr>
+          <tr><td><b>SillyTavern</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td>API → Chat Completion → Custom (OpenAI-compatible)</td></tr>
+          <tr><td><b>Open WebUI</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td>Settings → Connections → OpenAI API</td></tr>
+          <tr><td><b>LangChain (Python)</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td><code>ChatOpenAI(base_url=…, api_key=…)</code></td></tr>
+          <tr><td><b>Python / Node OpenAI SDK</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td><code>OpenAI(base_url=…, api_key=…)</code></td></tr>
+          <tr><td><b>Any app on the phone</b></td><td><code>http://127.0.0.1:3001/v1</code></td><td>unified key</td><td>Loopback is reachable from every app on the device</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <pre><code>from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:3001/v1", api_key="sk-…")
+print(client.chat.completions.create(
+    model="auto",  # router picks a free model with quota left
+    messages=[{"role": "user", "content": "Summarize Android W^X"}],
+).choices[0].message.content)</code></pre>
     </section>
 
     <section id="faq">

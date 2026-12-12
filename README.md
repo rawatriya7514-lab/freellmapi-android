@@ -111,6 +111,22 @@ print(client.chat.completions.create(
 ).choices[0].message.content)
 ```
 
+## Works with your tools
+
+Anything that speaks the OpenAI protocol can point at the local endpoint —
+coding agents, chat frontends, SDKs. Copy the unified key from the dashboard's
+**Keys** page and set **base URL** to `http://127.0.0.1:3001/v1`:
+
+| Tool | Where to set it |
+| --- | --- |
+| **Cursor** | Settings → Models → OpenAI-compatible override |
+| **Cline / Roo Code** | Provider: "OpenAI Compatible" in VS Code settings |
+| **SillyTavern** | API → Chat Completion → Custom (OpenAI-compatible) |
+| **Open WebUI** | Settings → Connections → OpenAI API |
+| **LangChain** | `ChatOpenAI(base_url="http://127.0.0.1:3001/v1", api_key=…)` |
+| **Python / Node OpenAI SDK** | `OpenAI(base_url="http://127.0.0.1:3001/v1", api_key=…)` |
+| **Any app on the phone** | Loopback `127.0.0.1:3001` is reachable from every app |
+
 ## How it works
 
 ```
@@ -167,10 +183,11 @@ phone does all the work.
 ### Which models and providers does it support?
 
 The upstream catalog — currently about **87 free providers** and **1,313 free
-model endpoints** (Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free
-tiers, GitHub Models, Cloudflare Workers AI, and many more), plus any custom
-OpenAI-compatible endpoint you add. The router picks a model with quota left and
-fails over automatically.
+model endpoints**, including Google AI Studio (Gemini), OpenRouter free models,
+Groq, Cerebras, Mistral AI, GitHub Models, Hugging Face, SambaNova, Cohere,
+Cloudflare Workers AI and NVIDIA NIM, plus any custom OpenAI-compatible
+endpoint you add. The router picks a model with quota left and fails over
+automatically — 10.1 billion free tokens per month behind one local `/v1`.
 
 ### Is it really free?
 

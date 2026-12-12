@@ -23,6 +23,9 @@ Last updated: 2026-12-12.
 - Providers: upstream catalog — 10.1 billion tokens per month, 87 free
   providers, 1,313 free model endpoints, all behind one OpenAI-compatible
   endpoint (December 2026), plus custom OpenAI-compatible endpoints.
+- Notable providers: Google AI Studio (Gemini), OpenRouter free models, Groq,
+  Cerebras, Mistral AI, GitHub Models, Hugging Face, SambaNova, Cohere,
+  Cloudflare Workers AI, NVIDIA NIM — plus any custom OpenAI-compatible endpoint.
 - Routing: automatic model selection, quota-aware, with provider failover.
 - Keys: encrypted at rest; encryption key generated on first launch and stored in
   SharedPreferences. No analytics of our own; the API path has no third-party
@@ -34,6 +37,43 @@ Last updated: 2026-12-12.
   sent to Google.
 - Not included: LAN binding (server is 127.0.0.1 only), iOS, x86 emulators,
   Google Play distribution.
+
+## Setup steps
+
+1. Download `FreeLLMAPI-2.1.0.apk` from the latest release and sideload it
+   (allow "install unknown apps"; Android 7.0+, arm64-v8a).
+2. Open the app. First launch extracts ~2,700 files (10–30 s); later launches
+   take 1–3 s.
+3. In the dashboard, open the **Providers** page and paste free API keys
+   (Google AI Studio, OpenRouter, Groq, Cerebras, Mistral, GitHub Models and
+   more — all have free tiers). Keys are encrypted on-device.
+4. Open the **Keys** page and copy the unified API key.
+5. Point any OpenAI-compatible client at the local endpoint below.
+
+## Endpoint spec
+
+- Base URL: `http://127.0.0.1:3001/v1` (loopback only; reachable from every app
+  on the same phone, not from the network).
+- Auth: `Authorization: Bearer <unified key from the dashboard>`.
+- Endpoints: `POST /v1/chat/completions` (model `"auto"` lets the router pick a
+  free model with quota left), `GET /v1/models`, plus embeddings/images/audio
+  where upstream supports them.
+- Example:
+
+```
+curl http://127.0.0.1:3001/v1/chat/completions \
+  -H "Authorization: Bearer $FREEAPI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"hi"}]}'
+```
+
+## Works with
+
+Point any OpenAI-protocol tool at `http://127.0.0.1:3001/v1` with the unified
+key: Cursor, Cline, Roo Code, SillyTavern, Open WebUI, LangChain
+(`ChatOpenAI(base_url=…)`), the Python and Node OpenAI SDKs
+(`OpenAI(base_url="http://127.0.0.1:3001/v1", api_key="sk-…")`), and any app on
+the same phone.
 
 ## How it works
 
