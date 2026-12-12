@@ -1,4 +1,7 @@
 build/
+payload/
+assets/
+native/
 *.apk
 *.aab
 *.jks

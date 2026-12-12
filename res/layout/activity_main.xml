@@ -94,5 +94,14 @@
             android:backgroundTint="#1C1C1F"
             android:text="@string/server_settings"
             android:textColor="@color/fg" />
+
+        <Button
+            android:id="@+id/btnLogs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#1C1C1F"
+            android:text="@string/logs_title"
+            android:textColor="@color/fg" />
     </LinearLayout>
 </FrameLayout>

@@ -1,38 +1,37 @@
-# FreeLLMAPI for Android — 1.0.0
+# FreeLLMAPI for Android — 2.0.0 (standalone)
 
-First build of the unofficial Android client for a self-hosted FreeLLMAPI.
+Now the whole stack lives in the APK: **Node.js runtime + FreeLLMAPI server + SQLite + dashboard**. No Termux, no PC, no setup commands.
 
-## What it is
+## What changed
 
-A native WebView shell for the FreeLLMAPI dashboard. The server still runs in Termux (or on any machine you point it at); this APK gives you a real app icon, persistent login, uploads and downloads.
-
-## Highlights
-
-- Whole dashboard — models, keys, playground, usage — in a native window
-- Persistent cookies and localStorage (no re-login every launch)
-- Default server `http://127.0.0.1:3001` for the Termux setup; change it from ⋮ → Server URL
-- File uploads through the Android picker (key import, playground attachments)
-- Downloads via DownloadManager, plus a JS bridge for blob exports (Export keys)
-- External links open in the browser, back button walks app history
-- Microphone passthrough for playground dictation
-- Dark branded UI and adaptive launcher icon
+- **Embedded Node.js 24 runtime** (`lib/arm64-v8a/libnode.so` with OpenSSL, ICU, c-ares, SQLite and libc++), executed from the app's native library directory.
+- **Embedded server + dashboard** in `assets/payload.zip`, extracted on first launch.
+- **On-device SQLite** via Node's built-in `node:sqlite` (the upstream Android path).
+- **Encryption key** generated on first launch and kept in SharedPreferences.
+- **Boot screen** with live progress, retry, server URL override and a **copyable server log viewer** (⋮ → Server logs).
+- Fixed version metadata (2 / 2.0.0) so updates install over old builds.
+- Signed v2 + v3 with the same key as 1.0.0.
 
 ## Install
 
-1. Download `FreeLLMAPI-1.0.0.apk` below.
-2. Allow "install unknown apps" for your browser/file manager.
-3. Start the server in Termux:
+1. Download `FreeLLMAPI-2.0.0.apk`.
+2. Allow install from unknown sources.
+3. Open — first launch extracts ~27 MB / 2,100 files (10–30 s), then the dashboard loads on `http://127.0.0.1:3001`.
+
+First-run setup code, if asked, is in **⋮ → Server logs** (`First-run setup code:`).
+
+## API
+
+The phone is the server:
 
 ```bash
-cd freellmapi
-npm run dev
+curl http://127.0.0.1:3001/v1/models -H "Authorization: Bearer <unified key>"
 ```
 
-4. Open the app and tap **Retry** on the connection screen.
+Key lives on the dashboard's Keys page.
 
 ## Notes
 
-- Android 7.0+ (minSdk 24, targetSdk 34)
-- Package `com.rawatriya.freellmapi`, signed with v2 + v3 schemes
-- SHA-256: `b9e92b3209dc5a8a084f373bfdfe3a59560283a70162715a67ded42032af915f` (also in the .sha256 asset)
-- Unofficial personal build. FreeLLMAPI is MIT, © Tashfeen Ahmed.
+- 40 MB APK, arm64 only, Android 7.0+ (minSdk 24, targetSdk 34)
+- APK SHA-256: `__SHA256__`
+- Unofficial personal build. FreeLLMAPI is MIT © Tashfeen Ahmed. Node.js is MIT.

@@ -9,8 +9,8 @@ BT="$SDK/build-tools/34.0.0"
 PLATFORM="$SDK/platforms/android-35/android.jar"
 MIN_SDK=24
 TARGET_SDK=34
-VERSION_CODE="${VERSION_CODE:-1}"
-VERSION_NAME="${VERSION_NAME:-1.0.0}"
+VERSION_CODE="${VERSION_CODE:-2}"
+VERSION_NAME="${VERSION_NAME:-2.0.0}"
 
 KS_DIR="$HOME/.freellmapi-keystore"
 KS="$KS_DIR/release.jks"
@@ -22,14 +22,15 @@ APK_NAME="FreeLLMAPI-${VERSION_NAME}.apk"
 command -v rsvg-convert >/dev/null || { echo "rsvg-convert missing"; exit 1; }
 [ -f "$PLATFORM" ] || { echo "android.jar missing: $PLATFORM"; exit 1; }
 
-echo "==> 1/6 icons"
+echo "==> 1/7 icons"
 python3 scripts/make_icons.py "$(command -v rsvg-convert)"
 
-echo "==> 2/6 clean"
+echo "==> 2/7 clean"
 rm -rf "$OUT"
 mkdir -p "$OUT/compiled" "$OUT/classes" "$OUT/gen" "$OUT/dex"
 
-echo "==> 3/6 resources"
+echo "==> 3/7 resources"
+[ -f assets/payload.zip ] || { echo "assets/payload.zip missing (server payload)"; exit 1; }
 "$BT/aapt2" compile --dir res -o "$OUT/compiled/res.zip"
 "$BT/aapt2" link \
   -o "$OUT/app-unsigned.apk" \
@@ -37,13 +38,14 @@ echo "==> 3/6 resources"
   --manifest AndroidManifest.xml \
   -R "$OUT/compiled/res.zip" \
   --java "$OUT/gen" \
+  -A assets \
   --auto-add-overlay \
   --min-sdk-version "$MIN_SDK" \
   --target-sdk-version "$TARGET_SDK" \
   --version-code "$VERSION_CODE" \
   --version-name "$VERSION_NAME"
 
-echo "==> 4/6 compile java"
+echo "==> 4/7 compile java"
 javac -nowarn --release 8 \
   -classpath "$PLATFORM" \
   -d "$OUT/classes" \
@@ -51,13 +53,17 @@ javac -nowarn --release 8 \
 
 ( cd "$OUT/classes" && jar cf ../classes.jar . )
 
-echo "==> 5/6 dex"
+echo "==> 5/7 dex"
 "$BT/d8" --lib "$PLATFORM" --min-api "$MIN_SDK" --release \
   --output "$OUT/dex" "$OUT/classes.jar"
 
 ( cd "$OUT" && zip -q -0 -j app-unsigned.apk dex/classes.dex )
 
-echo "==> 6/6 sign"
+echo "==> 6/7 native runtime (node + shared libs)"
+[ -f native/lib/arm64-v8a/libnode.so ] || { echo "native/lib/arm64-v8a/libnode.so missing"; exit 1; }
+( cd native && zip -q -r "../$OUT/app-unsigned.apk" lib )
+
+echo "==> 7/7 sign"
 # aapt2 already stores resources.arsc uncompressed and 4-byte aligned, which is
 # the only alignment Android enforces (API 30+). Termux ships a no-op zipalign
 # stub, so there is nothing to run here.

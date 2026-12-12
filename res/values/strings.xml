@@ -1,17 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FreeLLMAPI</string>
-    <string name="state_title">Server se connect nahi ho paya</string>
-    <string name="state_message">FreeLLMAPI ka server is device par nahi chal raha ya URL galat hai.</string>
-    <string name="state_hint">Termux mein server chalao:\ncd freellmapi &amp;&amp; npm run dev\n\nPhir Retry dabao.</string>
+    <string name="state_title">Server start nahi ho paya</string>
+    <string name="state_message">FreeLLMAPI server is device par shuru nahi ho paya.</string>
+    <string name="state_hint">Server logs neeche "Logs" button se dekho.\nAgar custom server URL set hai to woh reachable hai ya nahi check karo.</string>
+    <string name="loading_title">FreeLLMAPI shuru ho raha hai</string>
+    <string name="loading_body">Server aur dashboard load ho rahe hain…</string>
+    <string name="server_timeout">Server 120 second mein start nahi hua. Logs dekho.</string>
     <string name="retry">Retry</string>
     <string name="server_settings">Server URL</string>
     <string name="server_url_hint">http://127.0.0.1:3001</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="menu_reload">Reload</string>
+    <string name="close">Band karo</string>
+    <string name="copy_logs">Copy karo</string>
+    <string name="copied">Copy ho gaya</string>
+    <string name="logs_title">Server logs</string>
+    <string name="menu_reload">Restart / Reload</string>
     <string name="menu_server">Server URL</string>
     <string name="menu_browser">Browser mein kholo</string>
+    <string name="menu_logs">Server logs</string>
     <string name="invalid_url">URL http:// ya https:// se shuru hona chahiye</string>
     <string name="downloading">Download shuru…</string>
 </resources>

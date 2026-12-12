@@ -64,7 +64,13 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar progress;
     private View state;
+    private TextView stateTitle;
+    private TextView stateMessage;
     private TextView stateUrl;
+    private TextView stateHint;
+    private Button btnRetry;
+    private Button btnSettings;
+    private Button btnLogs;
     private String serverUrl;
     private boolean mainFrameFailed;
 
@@ -84,17 +90,62 @@ public class MainActivity extends Activity {
         web = findViewById(R.id.web);
         progress = findViewById(R.id.progress);
         state = findViewById(R.id.state);
+        stateTitle = findViewById(R.id.stateTitle);
+        stateMessage = findViewById(R.id.stateMessage);
         stateUrl = findViewById(R.id.stateUrl);
+        stateHint = findViewById(R.id.stateHint);
+        btnRetry = findViewById(R.id.btnRetry);
+        btnSettings = findViewById(R.id.btnSettings);
+        btnLogs = findViewById(R.id.btnLogs);
 
-        Button retry = findViewById(R.id.btnRetry);
-        Button settings = findViewById(R.id.btnSettings);
-        retry.setOnClickListener(v -> loadServer());
-        settings.setOnClickListener(v -> showServerDialog());
+        btnRetry.setOnClickListener(v -> bootServerAndLoad());
+        btnSettings.setOnClickListener(v -> showServerDialog());
+        btnLogs.setOnClickListener(v -> showLogs());
 
         configureWebView();
 
         serverUrl = normalize(prefs().getString(KEY_SERVER, DEFAULT_SERVER));
-        loadServer();
+        bootServerAndLoad();
+    }
+
+    /** Start the embedded Node server (when the URL is local), then load it. */
+    private void bootServerAndLoad() {
+        if (!ServerManager.isLocalUrl(serverUrl)) {
+            loadServer();
+            return;
+        }
+        showLoading(getString(R.string.loading_title), getString(R.string.loading_body));
+        new Thread(() -> {
+            try {
+                ServerManager.start(this, message ->
+                        runOnUiThread(() -> stateMessage.setText(message)));
+
+                long deadline = System.currentTimeMillis() + 120_000;
+                while (!ServerManager.portOpen()) {
+                    if (System.currentTimeMillis() > deadline) {
+                        throw new Exception(getString(R.string.server_timeout));
+                    }
+                    Thread.sleep(250);
+                }
+                Thread.sleep(300);
+                runOnUiThread(this::loadServer);
+            } catch (Exception e) {
+                String detail = e.getMessage() == null ? e.toString() : e.getMessage();
+                runOnUiThread(() -> showError(detail));
+            }
+        }, "freellmapi-boot").start();
+    }
+
+    private void showLoading(String title, String message) {
+        stateTitle.setText(title);
+        stateMessage.setText(message);
+        stateUrl.setText(serverUrl);
+        stateHint.setVisibility(View.GONE);
+        btnRetry.setVisibility(View.GONE);
+        btnSettings.setVisibility(View.GONE);
+        btnLogs.setVisibility(View.GONE);
+        progress.setVisibility(View.VISIBLE);
+        state.setVisibility(View.VISIBLE);
     }
 
     private SharedPreferences prefs() {
@@ -395,11 +446,40 @@ public class MainActivity extends Activity {
 
     private void showError(String detail) {
         progress.setVisibility(View.GONE);
+        stateTitle.setText(R.string.state_title);
         stateUrl.setText(serverUrl);
-        TextView msg = findViewById(R.id.stateMessage);
-        msg.setText(getString(R.string.state_message)
+        stateMessage.setText(getString(R.string.state_message)
                 + (detail == null || detail.isEmpty() ? "" : "\n\n" + detail));
+        stateHint.setVisibility(View.VISIBLE);
+        btnRetry.setVisibility(View.VISIBLE);
+        btnSettings.setVisibility(View.VISIBLE);
+        btnLogs.setVisibility(View.VISIBLE);
         state.setVisibility(View.VISIBLE);
+    }
+
+    private void showLogs() {
+        String log = ServerManager.tailLog(this, 64 * 1024);
+        TextView view = new TextView(this);
+        view.setText(log);
+        view.setTextSize(11);
+        view.setTypeface(android.graphics.Typeface.MONOSPACE);
+        view.setTextIsSelectable(true);
+        view.setPadding(28, 28, 28, 28);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.addView(view);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.logs_title)
+                .setView(scroll)
+                .setPositiveButton(R.string.close, null)
+                .setNeutralButton(R.string.copy_logs, (d, w) -> {
+                    android.content.ClipboardManager cm =
+                            (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("FreeLLMAPI log", log));
+                        Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
     }
 
     private String normalize(String raw) {
@@ -485,6 +565,7 @@ public class MainActivity extends Activity {
         menu.add(0, 1, 0, R.string.menu_reload);
         menu.add(0, 2, 1, R.string.menu_server);
         menu.add(0, 3, 2, R.string.menu_browser);
+        menu.add(0, 4, 3, R.string.menu_logs);
         return true;
     }
 
@@ -492,13 +573,16 @@ public class MainActivity extends Activity {
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case 1:
-                loadServer();
+                bootServerAndLoad();
                 return true;
             case 2:
                 showServerDialog();
                 return true;
             case 3:
                 openExternal(Uri.parse(serverUrl));
+                return true;
+            case 4:
+                showLogs();
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
@@ -507,6 +591,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (isFinishing()) {
+            ServerManager.stop();
+        }
         if (web != null) {
             ViewGroup parent = (ViewGroup) web.getParent();
             if (parent != null) parent.removeView(web);

@@ -1,81 +1,113 @@
-# FreeLLMAPI for Android
+# FreeLLMAPI for Android — standalone
 
-Unofficial Android client for a **self-hosted [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)** instance.
-
-FreeLLMAPI is a web dashboard served by its own Node server. This project wraps that dashboard in a native Android WebView so you get a real app icon, persistent login, file uploads, downloads and back navigation — while the server keeps running in Termux on the same phone (or anywhere on your LAN).
+**The whole FreeLLMAPI stack inside one APK.** Node.js runtime, the FreeLLMAPI
+server, its SQLite database and the full dashboard — no Termux, no PC, no
+`npm run dev`. Install, open, done.
 
 ```
-┌────────────────────┐        HTTP         ┌──────────────────────────┐
-│  FreeLLMAPI APK    │  ───────────────▶   │  FreeLLMAPI server       │
-│  (WebView shell)   │   127.0.0.1:3001    │  Termux / laptop / NAS   │
-└────────────────────┘                     └──────────────────────────┘
+┌──────────────────────────────────────────────┐
+│                 FreeLLMAPI APK               │
+│                                              │
+│  WebView (dashboard)                         │
+│        │  http://127.0.0.1:3001              │
+│  Node.js runtime  ──  Express server         │
+│        │                 │                   │
+│        └──  SQLite (node:sqlite)             │
+└──────────────────────────────────────────────┘
 ```
+
+## What's inside
+
+| Piece | How it ships |
+| --- | --- |
+| Node.js 24 (aarch64) | `lib/arm64-v8a/libnode.so` + OpenSSL, ICU, c-ares, SQLite, libc++ |
+| FreeLLMAPI server | `assets/payload.zip` → extracted to `filesDir/app/server` |
+| Dashboard (React SPA) | prebuilt `client/dist`, served by the same server |
+| Database | `node:sqlite`, stored in `filesDir/app/data/freeapi.db` |
+| Encryption key | generated on first launch, kept in SharedPreferences |
+
+On launch the app extracts the payload once, generates an `ENCRYPTION_KEY`,
+executes Node from the app's native library directory (the one place Android 10+
+still allows `exec`), waits for port 3001 and loads the dashboard. The API and
+dashboard are the upstream ones — same models, keys, playground, usage pages.
 
 ## Features
 
-- Full FreeLLMAPI dashboard (models, keys, playground, usage) in a native app window
-- Persistent cookies + localStorage, so you stay signed in
-- Configurable server URL (localhost, LAN IP, or a remote host)
-- File uploads (keys import, attachments) via the Android file picker
-- Downloads go to `Downloads/` through the system DownloadManager
-- External links open in your browser, back button walks the app history
-- Microphone permission passthrough for the playground dictation feature
-- Dark UI that matches the FreeLLMAPI brand, adaptive launcher icon
-- No analytics, no ads, no network calls of its own
-
-## Requirements
-
-- Android 7.0 (API 24) or newer
-- A running FreeLLMAPI server — see the [Termux guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/02-android-termux.md)
-
-```bash
-pkg install -y nodejs-lts git
-git clone https://github.com/tashfeenahmed/freellmapi.git
-cd freellmapi
-npm install --no-audit --no-fund
-npm run dev
-```
+- **Zero setup** — no external server, no account on someone else's host
+- Full dashboard and OpenAI-compatible API on `http://127.0.0.1:3001/v1`
+- Persistent login, uploads, downloads, blob exports (keys backup)
+- Microphone passthrough for playground dictation
+- Server URL override (⋮ → Server URL) for pointing at a remote Termux/PC instance instead
+- In-app server logs (⋮ → Server logs), copyable for bug reports
+- Dark branded UI, adaptive icon, tablet friendly
 
 ## Install
 
-1. Download the APK from [Releases](../../releases/latest).
-2. Allow install from unknown sources when prompted.
-3. Open the app. With the server running in Termux, the default `http://127.0.0.1:3001` just works.
+1. Grab `FreeLLMAPI-2.0.0.apk` from [Releases](../../releases/latest).
+2. Allow "install unknown apps" for your browser or file manager.
+3. Open the app. First launch takes 10–30 s while the payload is extracted.
+4. The dashboard opens on `http://127.0.0.1:3001`. The first-run setup code, if
+   the dashboard asks for one, is in **⋮ → Server logs** (`First-run setup code:`).
 
-If your server runs elsewhere, open the menu (⋮) → **Server URL** and enter it, e.g. `http://192.168.1.20:3001`.
+> arm64 only (every current phone). First launch needs ~120 MB free for the
+> extracted runtime; the APK itself is ~40 MB.
 
-> The first launch shows a connection screen with a **Retry** button until the server is reachable. That is expected — the APK is only the client.
+## Using the API from other apps on the phone
+
+The embedded server listens on `127.0.0.1:3001` only. Any app on the same phone
+can use it as an OpenAI-compatible endpoint:
+
+```bash
+curl http://127.0.0.1:3001/v1/models
+curl http://127.0.0.1:3001/v1/chat/completions \
+  -H "Authorization: Bearer <your unified key>" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"hi"}]}'
+```
+
+The unified key is on the dashboard's **Keys** page. Traffic stays on the device.
 
 ## Build from source
 
-Everything is built on-device in Termux, no Gradle and no Android Studio:
+All on-device, no Gradle and no Android Studio:
 
 ```bash
-pkg install -y openjdk-21 rsvg-convert aapt2 apksigner d8 zip
-# plus an Android SDK with platform 35 and build-tools 34.0.0
-# (create ~/android-sdk or export ANDROID_HOME)
+# 1. Build the web dashboard
+cd freellmapi
+npm install --omit=optional --ignore-scripts
+npm i --no-save @rolldown/binding-android-arm64@1.2.5 \
+  @tailwindcss/oxide-android-arm64@4.3.0 @esbuild/android-arm64@0.28.2
+(cd client && node ../node_modules/typescript/bin/tsc -b && \
+  node ../node_modules/vite/bin/vite.js build)
+(cd server && node ../node_modules/typescript/bin/tsc -p tsconfig.json)
 
-git clone https://github.com/rawatriya7514-lab/freellmapi-android.git
+# 2. Node runtime + payload
+./scripts/make-native-runtime.sh   # Termux node -> lib/arm64-v8a/lib*.so
+./scripts/make-payload.sh          # -> assets/payload.zip
+
+# 3. Build + sign the APK
 cd freellmapi-android
-./build.sh
-# -> build/FreeLLMAPI-1.0.0.apk
+./build.sh          # -> build/FreeLLMAPI-2.0.0.apk
 ```
 
-`build.sh` runs `aapt2` (resources) → `javac` (Java 8 target) → `d8` (dex) → `apksigner` (v2/v3 signature). Icons are rasterised from `icons/*.svg` by `scripts/make_icons.py`.
+`build.sh` runs `aapt2` → `javac` → `d8` → `apksigner`, adds
+`assets/payload.zip` and the patched Node runtime under `lib/arm64-v8a/`.
 
-The release APK is signed with a local keystore at `~/.freellmapi-keystore/release.jks`. Builds signed with a different key cannot be installed over an existing install — uninstall first.
+The release APK is signed with a local keystore at
+`~/.freellmapi-keystore/release.jks`. A build signed with any other key cannot
+update an existing install — uninstall first.
 
-## Project layout
+## Limitations
 
-```
-AndroidManifest.xml          app manifest (INTERNET, cleartext for LAN/localhost)
-java/…/MainActivity.java     WebView shell, settings, uploads, downloads
-res/                         layout, dark theme, strings, launcher icons
-icons/                       SVG sources for the brand icon
-scripts/make_icons.py        SVG → mipmap-*/ rasters
-build.sh                     the whole build pipeline
-```
+- **arm64-v8a only.** The runtime is built for 64-bit ARM devices.
+- **First launch is slow** (payload extraction); later launches take 1–3 s to boot Node.
+- Node runs as a child process while the app is alive; swiping the app away stops the server.
+- 16 KB-page kernels (some Android 15+ devices) may refuse the 4 KB-aligned Termux runtime.
+- iOS/desktop remain the upstream project's job.
 
-## Disclaimer
+## Credits
 
-This is a personal, unofficial build. The FreeLLMAPI name, logo and dashboard belong to the [FreeLLMAPI project](https://github.com/tashfeenahmed/freellmapi) (MIT). This wrapper code is MIT as well — see [LICENSE](LICENSE). No keys or data leave your device except to the server you configure.
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) (MIT) by Tashfeen Ahmed
+— server, dashboard, catalog. Node.js (MIT). This packaging is unofficial and
+MIT too, see [LICENSE](LICENSE). REA (MIT) was used to inspect the built APK's
+manifest and resources before release.
