@@ -33,5 +33,5 @@ Key lives on the dashboard's Keys page.
 ## Notes
 
 - 40 MB APK, arm64 only, Android 7.0+ (minSdk 24, targetSdk 34)
-- APK SHA-256: `__SHA256__`
+- APK SHA-256: `0bdf75fbc457c081d539a218088c931b94a55c348ca58b9aa65846b51475936c`
 - Unofficial personal build. FreeLLMAPI is MIT © Tashfeen Ahmed. Node.js is MIT.
