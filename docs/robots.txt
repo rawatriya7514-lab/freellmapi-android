@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rawatriya7514-lab.github.io/freellmapi-android/sitemap.xml

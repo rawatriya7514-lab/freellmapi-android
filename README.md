@@ -12,7 +12,7 @@
 [![Android](https://img.shields.io/badge/Android-7.0%2B%20arm64-3DDC84?logo=android&logoColor=white)](#requirements)
 [![Stars](https://img.shields.io/github/stars/rawatriya7514-lab/freellmapi-android?style=flat&logo=github&color=yellow)](../../stargazers)
 
-**[⬇ Download the APK](../../releases/latest)** · **[How it works](#how-it-works)** · **[FAQ](#faq)** · **[Build from source](#build-from-source)**
+**[⬇ Download the APK](../../releases/latest)** · **[Website](https://rawatriya7514-lab.github.io/freellmapi-android/)** · **[How it works](#how-it-works)** · **[FAQ](#faq)** · **[Build from source](#build-from-source)**
 
 </div>
 

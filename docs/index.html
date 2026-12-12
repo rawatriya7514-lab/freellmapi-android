@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeLLMAPI Android APK — run FreeLLMAPI without Termux</title>
+<meta name="description" content="Standalone FreeLLMAPI APK for Android: Node.js, 87 free LLM providers and the full dashboard inside one 40 MB app. No Termux, no PC, no root. Free and open source.">
+<meta name="keywords" content="FreeLLMAPI Android, FreeLLMAPI APK, FreeLLMAPI without Termux, free LLM API Android, OpenAI-compatible API Android, self-hosted LLM gateway, run LLM API on phone, free AI API no credit card">
+<link rel="canonical" href="https://rawatriya7514-lab.github.io/freellmapi-android/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FreeLLMAPI Android APK — the whole LLM API stack in one app">
+<meta property="og:description" content="Node.js 24, 87 free LLM providers and the full FreeLLMAPI dashboard on your phone. No Termux, no PC, no root.">
+<meta property="og:image" content="https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png">
+<meta property="og:url" content="https://rawatriya7514-lab.github.io/freellmapi-android/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FreeLLMAPI Android APK — run FreeLLMAPI without Termux">
+<meta name="twitter:description" content="The whole FreeLLMAPI server + dashboard inside one APK. 87 free LLM providers, OpenAI-compatible /v1, no root.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/rawatriya7514-lab/freellmapi-android/main/repo-assets/hero.png">
+<style>
+  :root {
+    --bg:#07070A; --panel:#0E0E14; --line:rgba(255,255,255,.09);
+    --fg:#FAFAFA; --muted:#A1A1AA; --dim:#71717A;
+    --violet:#A78BFA; --cyan:#67E8F9; --green:#86EFAC;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--bg); color:var(--fg); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:inherit; }
+  .glow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .glow::before, .glow::after { content:""; position:absolute; border-radius:50%; filter:blur(110px); }
+  .glow::before { width:700px; height:700px; left:-240px; top:-320px; background:rgba(124,92,255,.30); }
+  .glow::after { width:600px; height:600px; right:-220px; bottom:-280px; background:rgba(34,211,238,.16); }
+  .wrap { position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.3px; }
+  .brand img { width:30px; height:30px; border-radius:8px; }
+  .brand span { color:var(--dim); font-weight:500; }
+  nav { display:flex; gap:22px; font-size:14px; color:var(--muted); }
+  nav a { text-decoration:none; }
+  nav a:hover { color:var(--fg); }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding:56px 0 40px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .badge { font-size:12px; font-weight:600; color:#D4D4D8; border:1px solid var(--line); background:rgba(255,255,255,.04); padding:6px 11px; border-radius:999px; }
+  .badge b { color:var(--violet); }
+  h1 { font-size:52px; line-height:1.05; letter-spacing:-2px; font-weight:800; margin-bottom:18px; }
+  .grad { background:linear-gradient(92deg,var(--violet),var(--cyan) 55%,var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:19px; color:var(--muted); max-width:560px; margin-bottom:28px; }
+  .lead b { color:#E4E4E7; font-weight:600; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .btn { display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:11px; font-weight:700; font-size:15px; text-decoration:none; border:1px solid transparent; transition:transform .15s ease, opacity .15s ease; }
+  .btn:hover { transform:translateY(-1px); }
+  .primary { background:linear-gradient(135deg,#8B5CF6,#6D28D9); color:#fff; box-shadow:0 10px 30px rgba(124,92,255,.35); }
+  .ghost { background:rgba(255,255,255,.05); border-color:var(--line); color:#E4E4E7; }
+  .tiny { font-size:13px; color:var(--dim); }
+  .hero img { width:100%; border-radius:16px; border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.55); }
+  section { padding:56px 0; border-top:1px solid var(--line); }
+  h2 { font-size:30px; letter-spacing:-.8px; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:720px; margin-bottom:28px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card .ico { font-size:20px; margin-bottom:10px; }
+  .card h3 { font-size:15px; margin-bottom:6px; }
+  .card p { font-size:14px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.7px; }
+  td:first-child { color:var(--muted); }
+  .yes { color:var(--green); font-weight:700; }
+  .no { color:#F87171; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:s; }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .step::before { counter-increment:s; content:counter(s); display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; border-radius:8px; background:rgba(167,139,250,.14); color:var(--violet); font-weight:800; font-size:13px; margin-bottom:10px; }
+  .step p { font-size:14px; color:var(--muted); }
+  pre { background:#0B0B10; border:1px solid var(--line); border-radius:12px; padding:18px; overflow-x:auto; font-size:13.5px; line-height:1.55; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:650; font-size:15px; }
+  details p { color:var(--muted); font-size:14.5px; margin-top:10px; }
+  footer { padding:40px 0 60px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); }
+  footer a { color:var(--muted); text-decoration:none; }
+  footer a:hover { color:var(--fg); }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; gap:32px; padding-top:36px; }
+    h1 { font-size:38px; }
+    .grid, .steps { grid-template-columns:1fr 1fr; }
+    nav { display:none; }
+  }
+  @media (max-width:560px) {
+    .grid, .steps { grid-template-columns:1fr; }
+    h1 { font-size:32px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FreeLLMAPI for Android",
+  "alternateName": "FreeLLMAPI APK",
+  "operatingSystem": "Android 7.0+ (arm64-v8a)",
+  "applicationCategory": "DeveloperApplication",
+  "softwareVersion": "2.0.1",
+  "datePublished": "2026-12-12",
+  "downloadUrl": "https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest",
+  "installUrl": "https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Standalone Android APK that runs the complete FreeLLMAPI server on the phone: Node.js 24 runtime, 87 free LLM providers behind one OpenAI-compatible /v1 endpoint, SQLite database and the full web dashboard. No Termux, no PC, no Docker, no root.",
+  "featureList": [
+    "Run FreeLLMAPI on Android without Termux",
+    "87 free LLM providers behind one OpenAI-compatible endpoint",
+    "Full FreeLLMAPI dashboard on the device",
+    "On-device SQLite with node:sqlite",
+    "Encrypted API key storage",
+    "No root, no PC, no Docker"
+  ],
+  "author": { "@type": "Person", "name": "rawatriya7514-lab", "url": "https://github.com/rawatriya7514-lab" },
+  "sameAs": "https://github.com/rawatriya7514-lab/freellmapi-android"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a FreeLLMAPI APK for Android?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. This project ships a standalone APK that contains the complete FreeLLMAPI server and dashboard, not just a remote client. Download it from the GitHub releases page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run FreeLLMAPI on Android without Termux?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Node.js runtime, FreeLLMAPI server and dashboard are bundled inside the APK, so there is no pkg install, npm install or terminal. Install the APK and open it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the official FreeLLMAPI app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an unofficial MIT-licensed packaging of the open-source FreeLLMAPI server by Tashfeen Ahmed. The official Google Play app is a separate native chat client whose LAN API server is a premium feature." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeLLMAPI on Android need root or a PC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It needs no root, PC, Docker or VPS. A normal sideloaded APK is enough; the phone does all the work." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many free LLM providers does it support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The upstream catalog, reported in December 2026 as 87 free providers and 1,313 free model endpoints, plus any custom OpenAI-compatible endpoint. The router picks a model with quota left and fails over automatically." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can another device use the phone's API over Wi-Fi?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not by default. The server binds 127.0.0.1 on purpose because the dashboard can export API keys. For LAN access, use the upstream Termux guide with HOST=0.0.0.0 or point this app at a remote server via the Server URL setting." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="assets/icon.png" alt="FreeLLMAPI Android icon"> FreeLLMAPI <span>for Android</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#api">API</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/rawatriya7514-lab/freellmapi-android">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none; padding-top:40px;">
+      <div>
+        <div class="badges">
+          <span class="badge"><b>MIT</b> · open source</span>
+          <span class="badge">Android 7+</span>
+          <span class="badge">arm64</span>
+          <span class="badge">v2.0.1</span>
+        </div>
+        <h1>The whole LLM API stack, <span class="grad">inside one APK.</span></h1>
+        <p class="lead">FreeLLMAPI normally needs Docker, a PC or a Termux setup.
+          This build puts <b>Node.js 24</b>, <b>87 free LLM providers</b> and the
+          full dashboard on your phone. Install, open, done.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">⬇ Download APK (40 MB)</a>
+          <a class="btn ghost" href="https://github.com/rawatriya7514-lab/freellmapi-android">View source</a>
+        </div>
+        <p class="tiny">No Termux · No PC · No Docker · No root · No account</p>
+      </div>
+      <img src="assets/hero.png" alt="FreeLLMAPI Android dashboard running on a phone — 87 providers, 1,313 endpoints, unified API key" width="1280" height="640">
+    </section>
+
+    <section id="features">
+      <h2>Everything, on the device</h2>
+      <p class="sub">This is the real self-hosted stack — not a thin client pointing at someone else's server.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧠</div><h3>87 free providers</h3><p>Google AI Studio, Groq, Cerebras, Mistral, OpenRouter free tiers, GitHub Models and more, behind one endpoint.</p></div>
+        <div class="card"><div class="ico">🔀</div><h3>Smart routing + failover</h3><p>Picks a model with quota left and retries the next provider when one is rate-limited.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Full dashboard</h3><p>Models, Keys, Usage, Playground and settings — the same web UI as the upstream project.</p></div>
+        <div class="card"><div class="ico">🔐</div><h3>Encrypted keys</h3><p>Provider keys are encrypted at rest. The encryption key is generated on first launch and never leaves the phone.</p></div>
+        <div class="card"><div class="ico">🗄️</div><h3>On-device SQLite</h3><p>Node's built-in <code>node:sqlite</code> — no native database build, data survives app updates.</p></div>
+        <div class="card"><div class="ico">📴</div><h3>Local by design</h3><p>The API listens on <code>127.0.0.1</code>. Other apps on the phone can use it; the network cannot.</p></div>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>How it compares</h2>
+      <p class="sub">Same server, four ways to run it. Pick the one that matches your hardware.</p>
+      <table>
+        <thead><tr><th></th><th>This APK</th><th>Termux guide</th><th>Docker / PC</th><th>Official Play app</th></tr></thead>
+        <tbody>
+          <tr><td>Setup</td><td class="yes">Install APK</td><td>pkg + npm install</td><td>Docker host</td><td>Install APK</td></tr>
+          <tr><td>Needs a PC</td><td class="yes">No</td><td>No</td><td class="no">Yes</td><td>No</td></tr>
+          <tr><td>Full web dashboard</td><td class="yes">Yes</td><td>Yes</td><td>Yes</td><td>Native chat UI</td></tr>
+          <tr><td>API on the phone</td><td class="yes">Free</td><td>Yes</td><td>Yes</td><td>Premium</td></tr>
+          <tr><td>Storage</td><td>~130 MB</td><td>~1 GB</td><td>Host disk</td><td>App size</td></tr>
+          <tr><td>Root</td><td class="yes">No</td><td>No</td><td>No</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="install">
+      <h2>Install in four steps</h2>
+      <p class="sub">Sideload only — the app is not on Google Play.</p>
+      <div class="steps">
+        <div class="step"><p>Download <b>FreeLLMAPI-2.0.1.apk</b> from the latest release.</p></div>
+        <div class="step"><p>Allow "install unknown apps" for your browser or file manager.</p></div>
+        <div class="step"><p>Open the app. First launch extracts ~2,700 files in 10–30 s.</p></div>
+        <div class="step"><p>The dashboard opens on <code>127.0.0.1:3001</code>. Setup code, if asked, is in ⋮ → Server logs.</p></div>
+      </div>
+    </section>
+
+    <section id="api">
+      <h2>Use the API</h2>
+      <p class="sub">Any app on the same phone can call it. The unified key is on the dashboard's Keys page.</p>
+<pre><code>curl http://127.0.0.1:3001/v1/chat/completions \
+  -H "Authorization: Bearer $FREEAPI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"hi"}]}'</code></pre>
+      <p class="tiny" style="margin-top:12px;">Python: <code>OpenAI(base_url="http://127.0.0.1:3001/v1", api_key="sk-…")</code></p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details open><summary>Is there a FreeLLMAPI APK for Android?</summary><p>Yes. This project ships a standalone APK that contains the complete FreeLLMAPI server and dashboard, not just a remote client. Download it from the GitHub releases page.</p></details>
+      <details><summary>Can I run FreeLLMAPI on Android without Termux?</summary><p>Yes. The Node.js runtime, FreeLLMAPI server and dashboard are bundled inside the APK, so there is no <code>pkg install</code>, <code>npm install</code> or terminal. Install the APK and open it.</p></details>
+      <details><summary>Is this the official FreeLLMAPI app?</summary><p>No. It is an unofficial MIT-licensed packaging of the open-source FreeLLMAPI server by Tashfeen Ahmed. The official Google Play app is a separate native chat client whose LAN API server is a premium feature.</p></details>
+      <details><summary>Does it need root or a PC?</summary><p>No. No root, PC, Docker or VPS. A normal sideloaded APK is enough; the phone does all the work.</p></details>
+      <details><summary>Which models and providers are supported?</summary><p>The upstream catalog, reported in December 2026 as 87 free providers and 1,313 free model endpoints, plus any custom OpenAI-compatible endpoint.</p></details>
+      <details><summary>Can my laptop use the API over Wi-Fi?</summary><p>Not by default: the server binds <code>127.0.0.1</code> because the dashboard can export keys. For LAN access, use the upstream Termux guide with <code>HOST=0.0.0.0</code>, or point this app at a remote server via Server URL.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built on <a href="https://github.com/tashfeenahmed/freellmapi">FreeLLMAPI</a> (MIT © Tashfeen Ahmed) · Node.js (MIT) · unofficial packaging, MIT licensed.</p>
+    <p style="margin-top:8px;"><a href="https://github.com/rawatriya7514-lab/freellmapi-android">GitHub</a> · <a href="https://github.com/rawatriya7514-lab/freellmapi-android/releases/latest">Releases</a> · <a href="https://github.com/rawatriya7514-lab/freellmapi-android/blob/main/llms.txt">llms.txt</a></p>
+  </footer>
+</div>
+</body>
+</html>
