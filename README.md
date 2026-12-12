@@ -28,8 +28,9 @@ the server starts on `http://127.0.0.1:3001`, and the dashboard opens in a WebVi
 In plain terms: **your phone becomes the server**. You get the same dashboard,
 OpenAI-compatible `/v1` API, model catalog, key vault, usage tracking and
 playground that the upstream project serves from Docker or a PC — running
-entirely on the device. Nothing is sent to a third-party host; requests go
-straight from your phone to the free LLM providers you configure.
+entirely on the device. LLM requests go straight from your phone to the free
+providers you configure; the only third-party traffic is the Google Mobile Ads
+banner and interstitial.
 
 > FreeLLMAPI aggregates free tiers from dozens of providers behind one
 > OpenAI-compatible endpoint. The upstream project currently reports **87 free
@@ -181,8 +182,9 @@ contains no paywall.
 
 Provider keys are encrypted in the on-device SQLite database. The encryption key
 is generated on first launch and kept in the app's private SharedPreferences.
-Keys are sent only to the providers you configure — there is no analytics and no
-third-party server in the middle.
+Keys are sent only to the providers you configure — the API path has no
+analytics and no third-party relay (ads load separately through Google Mobile
+Ads).
 
 ### Can my laptop use the phone's API over Wi-Fi?
 

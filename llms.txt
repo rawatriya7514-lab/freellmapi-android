@@ -25,7 +25,8 @@ Last updated: 2026-12-12.
   endpoint (December 2026), plus custom OpenAI-compatible endpoints.
 - Routing: automatic model selection, quota-aware, with provider failover.
 - Keys: encrypted at rest; encryption key generated on first launch and stored in
-  SharedPreferences. No analytics, no third-party relay.
+  SharedPreferences. No analytics of our own; the API path has no third-party
+  relay (ads load separately through Google Mobile Ads).
 - Cost: free, MIT license. No premium gate in this build. Ad-supported since
   2.1.0 (Google Mobile Ads banner + one interstitial per session).
 - Ads: the banner and interstitial are loaded by Google Play services; the local
